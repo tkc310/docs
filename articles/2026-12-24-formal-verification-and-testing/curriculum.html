@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ざっくり理解するカリキュラム：形式検証とテスト手法</title>
+<meta name="description" content="形式検証とテスト手法の11項目を、人に一言で説明できるところまで進める全7回のカリキュラムです。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ざっくり理解するカリキュラム：形式検証とテスト手法">
+<meta property="og:description" content="形式検証とテスト手法の11項目を、人に一言で説明できるところまで進める全7回のカリキュラムです。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23304fd6'%3E%3Ccircle cx='8' cy='8' r='5'/%3E%3Ccircle cx='24' cy='8' r='5'/%3E%3Ccircle cx='8' cy='24' r='5'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='5' fill='%23d02463'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true"><symbol id="m-random" viewBox="0 0 50 40"><circle class="off" cx="5" cy="5" r="3.4"/><circle class="off" cx="15" cy="5" r="3.4"/><circle class="on" cx="25" cy="5" r="3.4"/><circle class="off" cx="35" cy="5" r="3.4"/><circle class="on" cx="45" cy="5" r="3.4"/><circle class="on" cx="5" cy="15" r="3.4"/><circle class="off" cx="15" cy="15" r="3.4"/><circle class="off" cx="25" cy="15" r="3.4"/><circle class="on" cx="35" cy="15" r="3.4"/><circle class="off" cx="45" cy="15" r="3.4"/><circle class="off" cx="5" cy="25" r="3.4"/><circle class="off" cx="15" cy="25" r="3.4"/><circle class="on" cx="25" cy="25" r="3.4"/><circle class="off" cx="35" cy="25" r="3.4"/><circle class="off" cx="45" cy="25" r="3.4"/><circle class="off" cx="5" cy="35" r="3.4"/><circle class="on" cx="15" cy="35" r="3.4"/><circle class="off" cx="25" cy="35" r="3.4"/><circle class="off" cx="35" cy="35" r="3.4"/><circle class="on" cx="45" cy="35" r="3.4"/></symbol><symbol id="m-model" viewBox="0 0 50 40"><circle class="off" cx="5" cy="5" r="3.4"/><circle class="off" cx="15" cy="5" r="3.4"/><circle class="off" cx="25" cy="5" r="3.4"/><circle class="off" cx="35" cy="5" r="3.4"/><circle class="off" cx="45" cy="5" r="3.4"/><circle class="on" cx="5" cy="15" r="3.4"/><circle class="on" cx="15" cy="15" r="3.4"/><circle class="on" cx="25" cy="15" r="3.4"/><circle class="off" cx="35" cy="15" r="3.4"/><circle class="off" cx="45" cy="15" r="3.4"/><circle class="on" cx="5" cy="25" r="3.4"/><circle class="on" cx="15" cy="25" r="3.4"/><circle class="on" cx="25" cy="25" r="3.4"/><circle class="off" cx="35" cy="25" r="3.4"/><circle class="off" cx="45" cy="25" r="3.4"/><circle class="on" cx="5" cy="35" r="3.4"/><circle class="on" cx="15" cy="35" r="3.4"/><circle class="on" cx="25" cy="35" r="3.4"/><circle class="off" cx="35" cy="35" r="3.4"/><circle class="off" cx="45" cy="35" r="3.4"/></symbol><symbol id="m-proof" viewBox="0 0 50 40"><circle class="on" cx="5" cy="5" r="3.4"/><circle class="on" cx="15" cy="5" r="3.4"/><circle class="on" cx="25" cy="5" r="3.4"/><circle class="on" cx="35" cy="5" r="3.4"/><circle class="on" cx="45" cy="5" r="3.4"/><circle class="on" cx="5" cy="15" r="3.4"/><circle class="on" cx="15" cy="15" r="3.4"/><circle class="on" cx="25" cy="15" r="3.4"/><circle class="on" cx="35" cy="15" r="3.4"/><circle class="on" cx="45" cy="15" r="3.4"/><circle class="on" cx="5" cy="25" r="3.4"/><circle class="on" cx="15" cy="25" r="3.4"/><circle class="on" cx="25" cy="25" r="3.4"/><circle class="on" cx="35" cy="25" r="3.4"/><circle class="on" cx="45" cy="25" r="3.4"/><circle class="on" cx="5" cy="35" r="3.4"/><circle class="on" cx="15" cy="35" r="3.4"/><circle class="on" cx="25" cy="35" r="3.4"/><circle class="on" cx="35" cy="35" r="3.4"/><circle class="on" cx="45" cy="35" r="3.4"/></symbol><symbol id="m-mutant" viewBox="0 0 50 40"><circle class="on" cx="5" cy="5" r="3.4"/><circle class="off" cx="15" cy="5" r="3.4"/><circle class="off" cx="25" cy="5" r="3.4"/><circle class="off" cx="35" cy="5" r="3.4"/><circle class="off" cx="45" cy="5" r="3.4"/><circle class="off" cx="5" cy="15" r="3.4"/><circle class="off" cx="15" cy="15" r="3.4"/><circle class="off" cx="35" cy="15" r="3.4"/><circle class="on" cx="45" cy="15" r="3.4"/><circle class="off" cx="5" cy="25" r="3.4"/><circle class="on" cx="15" cy="25" r="3.4"/><circle class="off" cx="25" cy="25" r="3.4"/><circle class="off" cx="35" cy="25" r="3.4"/><circle class="off" cx="45" cy="25" r="3.4"/><circle class="off" cx="5" cy="35" r="3.4"/><circle class="off" cx="15" cy="35" r="3.4"/><circle class="off" cx="25" cy="35" r="3.4"/><circle class="on" cx="35" cy="35" r="3.4"/><circle class="off" cx="45" cy="35" r="3.4"/><circle class="hit" cx="25" cy="15" r="8.5"/><path class="bug" d="M21.5 11.5l7 7m0-7l-7 7"/></symbol></svg>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top"><nav aria-label="ページ"><a href="index.html">解説</a><a href="curriculum.html" aria-current="page">カリキュラム</a></nav></header>
+<main id="main">
+<div class="intro">
+<h1>ざっくり理解するカリキュラム</h1>
+<p>全7回で、11項目を「人に一言で説明できる」ところまで進めます。使いこなすことは目標にしていません。1回45〜60分という長さは仮の目安なので、都合に合わせて変えてください。</p>
+<p>時間がなければ、1回目、4回目、6回目の3回だけで、大きな考え方の違いはつかめます。</p>
+<p>用語やツールの説明は、<a href="index.html">解説のページ</a>にあります。</p>
+</div>
+<div class="layout">
+<nav class="toc wide" aria-label="目次"><ol>
+<li><a href="#sessions">全7回の流れ</a></li>
+<li><a href="#why-this-order">この順番にした理由</a></li>
+<li><a href="#session-1">1回目: 例ではなく性質を書く</a></li>
+<li><a href="#session-2">2回目: テストをテストする</a></li>
+<li><a href="#session-3">3回目: 仕様とコードを突き合わせる</a></li>
+<li><a href="#session-4">4回目: 全部の順番を調べる</a></li>
+<li><a href="#session-5">5回目: Reactの約束を調べる</a></li>
+<li><a href="#session-6">6回目: すべての入力で証明する</a></li>
+<li><a href="#session-7">7回目: 証明を求める言語を眺める</a></li>
+<li><a href="#next">次に進むなら</a></li>
+</ol></nav>
+<details class="toc narrow"><summary>目次</summary><ol>
+<li><a href="#sessions">全7回の流れ</a></li>
+<li><a href="#why-this-order">この順番にした理由</a></li>
+<li><a href="#session-1">1回目: 例ではなく性質を書く</a></li>
+<li><a href="#session-2">2回目: テストをテストする</a></li>
+<li><a href="#session-3">3回目: 仕様とコードを突き合わせる</a></li>
+<li><a href="#session-4">4回目: 全部の順番を調べる</a></li>
+<li><a href="#session-5">5回目: Reactの約束を調べる</a></li>
+<li><a href="#session-6">6回目: すべての入力で証明する</a></li>
+<li><a href="#session-7">7回目: 証明を求める言語を眺める</a></li>
+<li><a href="#next">次に進むなら</a></li>
+</ol></details>
+<article>
+<h2 id="sessions">全7回の流れ</h2>
+<table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th scope="col" role="columnheader">回</th>
+<th scope="col" role="columnheader">テーマ</th>
+<th scope="col" role="columnheader">扱う項目</th>
+<th scope="col" role="columnheader">わかったと言える目安</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-random"/></svg><span>1回目</span></th><td role="cell" data-label="テーマ"><a href="#session-1">例ではなく性質を書く</a></td>
+<td role="cell" data-label="扱う項目">プロパティベーステスト、fast-check</td>
+<td role="cell" data-label="わかったと言える目安">自分のコードの性質を1つ言える</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-mutant"/></svg><span>2回目</span></th><td role="cell" data-label="テーマ"><a href="#session-2">テストをテストする</a></td>
+<td role="cell" data-label="扱う項目">ミューテーションテスト</td>
+<td role="cell" data-label="わかったと言える目安">カバレッジ100%でも足りない理由を言える</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-random"/></svg><span>3回目</span></th><td role="cell" data-label="テーマ"><a href="#session-3">仕様とコードを突き合わせる</a></td>
+<td role="cell" data-label="扱う項目">TanStack Oracles</td>
+<td role="cell" data-label="わかったと言える目安">1回目と2回目がどう組み合わさるか言える</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-model"/></svg><span>4回目</span></th><td role="cell" data-label="テーマ"><a href="#session-4">全部の順番を調べる</a></td>
+<td role="cell" data-label="扱う項目">形式検証、tla-ts</td>
+<td role="cell" data-label="わかったと言える目安">テストとモデル検査の違いを言える</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-model"/></svg><span>5回目</span></th><td role="cell" data-label="テーマ"><a href="#session-5">Reactの約束を調べる</a></td>
+<td role="cell" data-label="扱う項目">react-tla</td>
+<td role="cell" data-label="わかったと言える目安">どんなときに要るか、要らないかを言える</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-proof"/></svg><span>6回目</span></th><td role="cell" data-label="テーマ"><a href="#session-6">すべての入力で証明する</a></td>
+<td role="cell" data-label="扱う項目">Lean</td>
+<td role="cell" data-label="わかったと言える目安">証明とテストの違いを言える</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-proof"/></svg><span>7回目</span></th><td role="cell" data-label="テーマ"><a href="#session-7">証明を求める言語を眺める</a></td>
+<td role="cell" data-label="扱う項目">bend2、rattle、poteto lang</td>
+<td role="cell" data-label="わかったと言える目安">3つの狙いの違いを一言で言える</td></tr>
+</tbody>
+</table>
+<h2 id="why-this-order">この順番にした理由</h2>
+<p>普段のTypeScriptのテストに近いものから始め、少しずつ保証の範囲を広げます。1〜3回目は今のテストの延長、4〜5回目は状態をすべて調べる方法、6〜7回目は証明です。新しい言語は、証明の感覚をつかんだ後で見る方が、何が新しいのかがわかりやすくなります。</p>
+<h2 id="session-1" class="marked"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-random"/></svg><span><span class="nth">1回目</span> 例ではなく性質を書く</span></h2>
+<dl class="facts">
+<div><dt>ねらい</dt><dd>「この入力ならこの出力」から「どんな入力でもこうなる」へ、考え方を切り替えます。</dd></div>
+<div><dt>読む</dt><dd><a href="https://fast-check.dev/docs/tutorials/quick-start/our-first-property-based-test/">fast-checkの最初のチュートリアル</a>（英語）</dd></div>
+<div><dt>手を動かす</dt><dd><a href="index.html#fast-check">解説のfast-checkの例</a>を動かし、どんな小さな反例が出るかを見ます。次に <code>sort((a, b) =&gt; a - b)</code> に直して、通ることを確かめます。</dd></div>
+<div><dt>確認の問い</dt><dd>自分のコードの中で、「保存して読み込むと元に戻る」のような性質を1つ挙げられますか。<details class="answer"><summary>答えを見る</summary><p>正解は1つではありません。「合計は変わらない」「並べ替えても個数は同じ」なども性質です。</p></details></dd></div>
+</dl>
+<h2 id="session-2" class="marked"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-mutant"/></svg><span><span class="nth">2回目</span> テストをテストする</span></h2>
+<dl class="facts">
+<div><dt>ねらい</dt><dd>カバレッジは「実行された」ことしか示さないと知ります。</dd></div>
+<div><dt>読む</dt><dd><a href="https://stryker-mutator.io/blog/introduction-to-mutation-testing/">Strykerの入門記事</a>（英語）</dd></div>
+<div><dt>手を動かす</dt><dd><a href="index.html#mutation-testing">解説の送料の関数</a>に、3,000円と8,000円のテストだけを書きます。<a href="https://stryker-mutator.io/docs/stryker-js/getting-started/">StrykerJSの手順</a>で実行し、生き残ったミュータントを見てから、5,000円のテストを足します。</dd></div>
+<div><dt>確認の問い</dt><dd>生き残ったミュータントは、コードのバグですか。それともテストの穴ですか。<details class="answer"><summary>答えを見る</summary><p>テストの穴です。元のコードは正しくても、壊れたときに気づけないことを示しています。</p></details></dd></div>
+</dl>
+<h2 id="session-3" class="marked"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-random"/></svg><span><span class="nth">3回目</span> 仕様とコードを突き合わせる</span></h2>
+<dl class="facts">
+<div><dt>ねらい</dt><dd>1回目と2回目の考え方が、1つの道具にまとまる様子を見ます。</dd></div>
+<div><dt>読む</dt><dd><a href="https://azukiazusa.dev/blog/tanstack-oracles">azukiazusaさんの入門記事</a>（日本語）</dd></div>
+<div><dt>手を動かす</dt><dd>記事のタスク一覧の例を、コードを読みながら追います。余裕があれば手元で動かします。早期プレビューなので、記事と同じ版を使うのが安全です。</dd></div>
+<div><dt>確認の問い</dt><dd>本番コードとモデルの答えが食い違ったとき、必ず本番コードが間違っていると言えますか。<details class="answer"><summary>答えを見る</summary><p>言えません。モデルが間違っているか、仕様が決まっていないこともあります。</p></details></dd></div>
+</dl>
+<h2 id="session-4" class="marked"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-model"/></svg><span><span class="nth">4回目</span> 全部の順番を調べる</span></h2>
+<dl class="facts">
+<div><dt>ねらい</dt><dd>起こりうる操作の順番を機械がすべて試す、という感覚をつかみます。</dd></div>
+<div><dt>読む</dt><dd><a href="https://learntla.com/intro/conceptual-overview.html">Learn TLA+の概念説明</a>（英語）。送金の例だけで十分です。</dd></div>
+<div><dt>手を動かす</dt><dd><a href="https://tla-ts.com/docs/quickstart">tla-tsの最初の一歩</a>のカウンターを動かし、違反までの手順を読みます。次に、`count` が2未満のときだけ足すように直し、違反が消えることを確かめます。</dd></div>
+<div><dt>確認の問い</dt><dd>tla-tsで違反が出なければ、バグはないと言えますか。<details class="answer"><summary>答えを見る</summary><p>言えません。調べた範囲の中で、書いた条件に違反がなかっただけです。</p></details></dd></div>
+</dl>
+<h2 id="session-5" class="marked"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-model"/></svg><span><span class="nth">5回目</span> Reactの約束を調べる</span></h2>
+<dl class="facts">
+<div><dt>ねらい</dt><dd>ライブラリの挙動そのものを仕様として書き起こす、という使い方を知ります。</dd></div>
+<div><dt>読む</dt><dd><a href="https://github.com/kitten/react-tla">react-tlaのREADME</a>（英語）の冒頭と、例を1つだけ。全体は長いので読み切らなくて大丈夫です。</dd></div>
+<div><dt>手を動かす</dt><dd>インストールして <code>./node_modules/.bin/react-tla explain useSyncExternalStore --walk</code> を実行し、どんな約束が並ぶかを眺めます。</dd></div>
+<div><dt>確認の問い</dt><dd>普通の画面を作っているとき、このツールは必要ですか。<details class="answer"><summary>答えを見る</summary><p>ほとんどの場合は不要です。状態管理ライブラリや自作ストアのように、Reactの細かな挙動に頼る部分で役立ちます。</p></details></dd></div>
+</dl>
+<h2 id="session-6" class="marked"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-proof"/></svg><span><span class="nth">6回目</span> すべての入力で証明する</span></h2>
+<dl class="facts">
+<div><dt>ねらい</dt><dd>「試した」と「証明した」の違いを体で覚えます。</dd></div>
+<div><dt>手を動かす</dt><dd><a href="https://adam.math.hhu.de/#/g/leanprover-community/NNG4">Natural Number Game</a>（英語、ブラウザで遊べます）のTutorial Worldを解きます。全8面で、最後は 2 + 2 = 4 の証明です。</dd></div>
+<div><dt>読む</dt><dd><a href="index.html#lean">解説のLeanの例</a>。余裕があれば、Addition Worldの最初の面で、数学的帰納法も試します。</dd></div>
+<div><dt>確認の問い</dt><dd>0から1,000までの数で試して全部通った関数は、証明されたと言えますか。<details class="answer"><summary>答えを見る</summary><p>言えません。1,001以降については何もわかっていません。</p></details></dd></div>
+</dl>
+<h2 id="session-7" class="marked"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-proof"/></svg><span><span class="nth">7回目</span> 証明を求める言語を眺める</span></h2>
+<dl class="facts">
+<div><dt>ねらい</dt><dd>AIがコードを書く時代に、なぜ証明を求める言語が増えているのかを知ります。</dd></div>
+<div><dt>読む</dt><dd><a href="https://github.com/bendlang/bend">bend2のREADME</a>と<a href="https://github.com/anthropics/rattle">rattleのREADME</a>（どちらも英語）。最初の例と、限界の項目だけで十分です。</dd></div>
+<div><dt>手を動かす</dt><dd>自分のアプリで「絶対に破ってほしくない法則」を3つ、日本語で書き出します。それぞれ、1〜6回目のどの方法で確かめるのがよいかを選びます。</dd></div>
+<div><dt>poteto lang</dt><dd>まだ公開されていないので、ここでは名前と狙いだけで十分です。</dd></div>
+<div><dt>確認の問い</dt><dd>証明が通ったのに、アプリが期待どおりに動かないことはありますか。<details class="answer"><summary>答えを見る</summary><p>あります。仕様に書き忘れたことや、仕様そのものの間違いは、証明では見つかりません。</p></details></dd></div>
+</dl>
+<h2 id="next">次に進むなら</h2>
+<dl class="facts">
+<div><dt>TypeScriptの実務に生かす</dt><dd><a href="https://fast-check.dev/docs/advanced/model-based-testing/">fast-checkのモデルベーステスト</a></dd></div>
+<div><dt>設計の検証を深める</dt><dd><a href="https://learntla.com/core/">Learn TLA+の本編</a></dd></div>
+<div><dt>証明を深める</dt><dd><a href="https://lean-lang.org/learn">Lean公式の学習資料</a></dd></div>
+</dl>
+<p>教材のリンク先は2026年12月24日に確認しました。演習は、実際に動かして確かめてはいません。</p>
+</article>
+</div>
+</main>
+<footer><p>2026年12月24日時点の情報です。若いツールが多いので、使う前に公式の最新情報を確かめてください。</p></footer>
+</body>
+</html>
