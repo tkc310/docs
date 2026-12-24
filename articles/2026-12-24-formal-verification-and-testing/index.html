@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>形式検証とテスト手法の早わかり</title>
+<meta name="description" content="形式検証、Lean、プロパティベーステスト、ミューテーションテストと、fast-check、TanStack Oracles、tla-ts、react-tla、bend2、rattleの関係と使い分けをまとめました。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="形式検証とテスト手法の早わかり">
+<meta property="og:description" content="形式検証、Lean、プロパティベーステスト、ミューテーションテストと、fast-check、TanStack Oracles、tla-ts、react-tla、bend2、rattleの関係と使い分けをまとめました。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23304fd6'%3E%3Ccircle cx='8' cy='8' r='5'/%3E%3Ccircle cx='24' cy='8' r='5'/%3E%3Ccircle cx='8' cy='24' r='5'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='5' fill='%23d02463'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true"><symbol id="m-random" viewBox="0 0 50 40"><circle class="off" cx="5" cy="5" r="3.4"/><circle class="off" cx="15" cy="5" r="3.4"/><circle class="on" cx="25" cy="5" r="3.4"/><circle class="off" cx="35" cy="5" r="3.4"/><circle class="on" cx="45" cy="5" r="3.4"/><circle class="on" cx="5" cy="15" r="3.4"/><circle class="off" cx="15" cy="15" r="3.4"/><circle class="off" cx="25" cy="15" r="3.4"/><circle class="on" cx="35" cy="15" r="3.4"/><circle class="off" cx="45" cy="15" r="3.4"/><circle class="off" cx="5" cy="25" r="3.4"/><circle class="off" cx="15" cy="25" r="3.4"/><circle class="on" cx="25" cy="25" r="3.4"/><circle class="off" cx="35" cy="25" r="3.4"/><circle class="off" cx="45" cy="25" r="3.4"/><circle class="off" cx="5" cy="35" r="3.4"/><circle class="on" cx="15" cy="35" r="3.4"/><circle class="off" cx="25" cy="35" r="3.4"/><circle class="off" cx="35" cy="35" r="3.4"/><circle class="on" cx="45" cy="35" r="3.4"/></symbol><symbol id="m-model" viewBox="0 0 50 40"><circle class="off" cx="5" cy="5" r="3.4"/><circle class="off" cx="15" cy="5" r="3.4"/><circle class="off" cx="25" cy="5" r="3.4"/><circle class="off" cx="35" cy="5" r="3.4"/><circle class="off" cx="45" cy="5" r="3.4"/><circle class="on" cx="5" cy="15" r="3.4"/><circle class="on" cx="15" cy="15" r="3.4"/><circle class="on" cx="25" cy="15" r="3.4"/><circle class="off" cx="35" cy="15" r="3.4"/><circle class="off" cx="45" cy="15" r="3.4"/><circle class="on" cx="5" cy="25" r="3.4"/><circle class="on" cx="15" cy="25" r="3.4"/><circle class="on" cx="25" cy="25" r="3.4"/><circle class="off" cx="35" cy="25" r="3.4"/><circle class="off" cx="45" cy="25" r="3.4"/><circle class="on" cx="5" cy="35" r="3.4"/><circle class="on" cx="15" cy="35" r="3.4"/><circle class="on" cx="25" cy="35" r="3.4"/><circle class="off" cx="35" cy="35" r="3.4"/><circle class="off" cx="45" cy="35" r="3.4"/></symbol><symbol id="m-proof" viewBox="0 0 50 40"><circle class="on" cx="5" cy="5" r="3.4"/><circle class="on" cx="15" cy="5" r="3.4"/><circle class="on" cx="25" cy="5" r="3.4"/><circle class="on" cx="35" cy="5" r="3.4"/><circle class="on" cx="45" cy="5" r="3.4"/><circle class="on" cx="5" cy="15" r="3.4"/><circle class="on" cx="15" cy="15" r="3.4"/><circle class="on" cx="25" cy="15" r="3.4"/><circle class="on" cx="35" cy="15" r="3.4"/><circle class="on" cx="45" cy="15" r="3.4"/><circle class="on" cx="5" cy="25" r="3.4"/><circle class="on" cx="15" cy="25" r="3.4"/><circle class="on" cx="25" cy="25" r="3.4"/><circle class="on" cx="35" cy="25" r="3.4"/><circle class="on" cx="45" cy="25" r="3.4"/><circle class="on" cx="5" cy="35" r="3.4"/><circle class="on" cx="15" cy="35" r="3.4"/><circle class="on" cx="25" cy="35" r="3.4"/><circle class="on" cx="35" cy="35" r="3.4"/><circle class="on" cx="45" cy="35" r="3.4"/></symbol><symbol id="m-mutant" viewBox="0 0 50 40"><circle class="on" cx="5" cy="5" r="3.4"/><circle class="off" cx="15" cy="5" r="3.4"/><circle class="off" cx="25" cy="5" r="3.4"/><circle class="off" cx="35" cy="5" r="3.4"/><circle class="off" cx="45" cy="5" r="3.4"/><circle class="off" cx="5" cy="15" r="3.4"/><circle class="off" cx="15" cy="15" r="3.4"/><circle class="off" cx="35" cy="15" r="3.4"/><circle class="on" cx="45" cy="15" r="3.4"/><circle class="off" cx="5" cy="25" r="3.4"/><circle class="on" cx="15" cy="25" r="3.4"/><circle class="off" cx="25" cy="25" r="3.4"/><circle class="off" cx="35" cy="25" r="3.4"/><circle class="off" cx="45" cy="25" r="3.4"/><circle class="off" cx="5" cy="35" r="3.4"/><circle class="off" cx="15" cy="35" r="3.4"/><circle class="off" cx="25" cy="35" r="3.4"/><circle class="on" cx="35" cy="35" r="3.4"/><circle class="off" cx="45" cy="35" r="3.4"/><circle class="hit" cx="25" cy="15" r="8.5"/><path class="bug" d="M21.5 11.5l7 7m0-7l-7 7"/></symbol></svg>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top"><nav aria-label="ページ"><a href="index.html" aria-current="page">解説</a><a href="curriculum.html">カリキュラム</a><a class="home" href="../../index.html">資料の一覧</a></nav></header>
+<main id="main">
+<div class="intro">
+<h1>形式検証と<wbr>テスト手法の<wbr>早わかり</h1>
+<p>11項目は、「正しさをどこまで広く確かめるか」という1本の軸で整理できます。TypeScriptの普段の開発で最初に試すなら fast-check、状態の順序が絡むバグには tla-ts が入り口になります。bend2、rattle、tla-ts、react-tla、TanStack Oracles はどれも2026年に出た若いツールなので、本番の頼りにする前に試用の段階だと考えてください。</p>
+<p>コード例は公式の書き方に沿わせたもので、実際に動かして確かめてはいません。内容は2026年12月24日時点の情報です。</p>
+</div>
+<figure class="coverage" aria-labelledby="cov-title">
+<p class="cov-title" id="cov-title">点の1つ1つが、ありうる入力。青い点が、確かめた入力です。</p>
+<div class="fields">
+<div class="panel"><svg class="field" viewBox="0 0 140 90" role="img" aria-label="点3つだけが調べられ、バグは2つとも見つからない"><circle class="off" cx="5" cy="5" r="2.9"/><circle class="off" cx="15" cy="5" r="2.9"/><circle class="off" cx="25" cy="5" r="2.9"/><circle class="off" cx="35" cy="5" r="2.9"/><circle class="off" cx="45" cy="5" r="2.9"/><circle class="off" cx="55" cy="5" r="2.9"/><circle class="off" cx="65" cy="5" r="2.9"/><circle class="off" cx="75" cy="5" r="2.9"/><circle class="off" cx="85" cy="5" r="2.9"/><circle class="off" cx="95" cy="5" r="2.9"/><circle class="off" cx="105" cy="5" r="2.9"/><circle class="off" cx="115" cy="5" r="2.9"/><circle class="off" cx="125" cy="5" r="2.9"/><circle class="off" cx="135" cy="5" r="2.9"/><circle class="off" cx="5" cy="15" r="2.9"/><circle class="off" cx="15" cy="15" r="2.9"/><circle class="off" cx="25" cy="15" r="2.9"/><circle class="off" cx="35" cy="15" r="2.9"/><circle class="off" cx="45" cy="15" r="2.9"/><circle class="off" cx="55" cy="15" r="2.9"/><circle class="off" cx="65" cy="15" r="2.9"/><circle class="off" cx="75" cy="15" r="2.9"/><circle class="off" cx="85" cy="15" r="2.9"/><circle class="off" cx="95" cy="15" r="2.9"/><circle class="off" cx="105" cy="15" r="2.9"/><circle class="off" cx="115" cy="15" r="2.9"/><circle class="off" cx="125" cy="15" r="2.9"/><circle class="off" cx="135" cy="15" r="2.9"/><circle class="off" cx="5" cy="25" r="2.9"/><circle class="off" cx="15" cy="25" r="2.9"/><circle class="off" cx="35" cy="25" r="2.9"/><circle class="off" cx="45" cy="25" r="2.9"/><circle class="off" cx="55" cy="25" r="2.9"/><circle class="off" cx="65" cy="25" r="2.9"/><circle class="off" cx="75" cy="25" r="2.9"/><circle class="off" cx="85" cy="25" r="2.9"/><circle class="off" cx="95" cy="25" r="2.9"/><circle class="off" cx="115" cy="25" r="2.9"/><circle class="off" cx="125" cy="25" r="2.9"/><circle class="off" cx="135" cy="25" r="2.9"/><circle class="off" cx="5" cy="35" r="2.9"/><circle class="off" cx="15" cy="35" r="2.9"/><circle class="off" cx="25" cy="35" r="2.9"/><circle class="off" cx="35" cy="35" r="2.9"/><circle class="off" cx="45" cy="35" r="2.9"/><circle class="off" cx="55" cy="35" r="2.9"/><circle class="off" cx="65" cy="35" r="2.9"/><circle class="off" cx="75" cy="35" r="2.9"/><circle class="off" cx="85" cy="35" r="2.9"/><circle class="off" cx="95" cy="35" r="2.9"/><circle class="off" cx="105" cy="35" r="2.9"/><circle class="off" cx="115" cy="35" r="2.9"/><circle class="off" cx="125" cy="35" r="2.9"/><circle class="off" cx="135" cy="35" r="2.9"/><circle class="off" cx="5" cy="45" r="2.9"/><circle class="off" cx="15" cy="45" r="2.9"/><circle class="off" cx="25" cy="45" r="2.9"/><circle class="off" cx="35" cy="45" r="2.9"/><circle class="off" cx="45" cy="45" r="2.9"/><circle class="off" cx="55" cy="45" r="2.9"/><circle class="off" cx="75" cy="45" r="2.9"/><circle class="off" cx="85" cy="45" r="2.9"/><circle class="off" cx="95" cy="45" r="2.9"/><circle class="off" cx="105" cy="45" r="2.9"/><circle class="off" cx="115" cy="45" r="2.9"/><circle class="off" cx="125" cy="45" r="2.9"/><circle class="off" cx="135" cy="45" r="2.9"/><circle class="off" cx="5" cy="55" r="2.9"/><circle class="off" cx="15" cy="55" r="2.9"/><circle class="off" cx="25" cy="55" r="2.9"/><circle class="off" cx="45" cy="55" r="2.9"/><circle class="off" cx="55" cy="55" r="2.9"/><circle class="off" cx="65" cy="55" r="2.9"/><circle class="off" cx="75" cy="55" r="2.9"/><circle class="off" cx="85" cy="55" r="2.9"/><circle class="off" cx="95" cy="55" r="2.9"/><circle class="off" cx="105" cy="55" r="2.9"/><circle class="off" cx="115" cy="55" r="2.9"/><circle class="off" cx="125" cy="55" r="2.9"/><circle class="off" cx="135" cy="55" r="2.9"/><circle class="off" cx="5" cy="65" r="2.9"/><circle class="off" cx="15" cy="65" r="2.9"/><circle class="off" cx="25" cy="65" r="2.9"/><circle class="off" cx="35" cy="65" r="2.9"/><circle class="off" cx="45" cy="65" r="2.9"/><circle class="off" cx="55" cy="65" r="2.9"/><circle class="off" cx="65" cy="65" r="2.9"/><circle class="off" cx="75" cy="65" r="2.9"/><circle class="off" cx="85" cy="65" r="2.9"/><circle class="off" cx="95" cy="65" r="2.9"/><circle class="off" cx="105" cy="65" r="2.9"/><circle class="off" cx="125" cy="65" r="2.9"/><circle class="off" cx="135" cy="65" r="2.9"/><circle class="off" cx="5" cy="75" r="2.9"/><circle class="off" cx="15" cy="75" r="2.9"/><circle class="off" cx="25" cy="75" r="2.9"/><circle class="off" cx="35" cy="75" r="2.9"/><circle class="off" cx="45" cy="75" r="2.9"/><circle class="off" cx="55" cy="75" r="2.9"/><circle class="off" cx="65" cy="75" r="2.9"/><circle class="off" cx="75" cy="75" r="2.9"/><circle class="off" cx="85" cy="75" r="2.9"/><circle class="off" cx="95" cy="75" r="2.9"/><circle class="off" cx="105" cy="75" r="2.9"/><circle class="off" cx="115" cy="75" r="2.9"/><circle class="off" cx="125" cy="75" r="2.9"/><circle class="off" cx="135" cy="75" r="2.9"/><circle class="off" cx="5" cy="85" r="2.9"/><circle class="off" cx="15" cy="85" r="2.9"/><circle class="off" cx="25" cy="85" r="2.9"/><circle class="off" cx="35" cy="85" r="2.9"/><circle class="off" cx="45" cy="85" r="2.9"/><circle class="off" cx="55" cy="85" r="2.9"/><circle class="off" cx="65" cy="85" r="2.9"/><circle class="off" cx="75" cy="85" r="2.9"/><circle class="off" cx="85" cy="85" r="2.9"/><circle class="off" cx="95" cy="85" r="2.9"/><circle class="off" cx="105" cy="85" r="2.9"/><circle class="off" cx="115" cy="85" r="2.9"/><circle class="off" cx="125" cy="85" r="2.9"/><circle class="off" cx="135" cy="85" r="2.9"/><circle class="on" cx="25" cy="25" r="2.9"/><circle class="on" cx="65" cy="45" r="2.9"/><circle class="on" cx="115" cy="65" r="2.9"/><path class="bug" d="M32 52l6 6m0-6l-6 6"/><path class="bug" d="M102 22l6 6m0-6l-6 6"/></svg><h2 class="panel-name">いつものテスト</h2><p>人が選んだ例だけ</p><p class="tools">Vitestなど</p></div>
+<div class="panel"><svg class="field" viewBox="0 0 140 90" role="img" aria-label="散らばった30ほどの点が調べられ、バグは1つ見つかる"><circle class="off" cx="5" cy="5" r="2.9"/><circle class="off" cx="15" cy="5" r="2.9"/><circle class="off" cx="25" cy="5" r="2.9"/><circle class="off" cx="35" cy="5" r="2.9"/><circle class="off" cx="45" cy="5" r="2.9"/><circle class="off" cx="65" cy="5" r="2.9"/><circle class="off" cx="75" cy="5" r="2.9"/><circle class="off" cx="85" cy="5" r="2.9"/><circle class="off" cx="95" cy="5" r="2.9"/><circle class="off" cx="105" cy="5" r="2.9"/><circle class="off" cx="135" cy="5" r="2.9"/><circle class="off" cx="5" cy="15" r="2.9"/><circle class="off" cx="15" cy="15" r="2.9"/><circle class="off" cx="25" cy="15" r="2.9"/><circle class="off" cx="35" cy="15" r="2.9"/><circle class="off" cx="55" cy="15" r="2.9"/><circle class="off" cx="65" cy="15" r="2.9"/><circle class="off" cx="75" cy="15" r="2.9"/><circle class="off" cx="85" cy="15" r="2.9"/><circle class="off" cx="115" cy="15" r="2.9"/><circle class="off" cx="125" cy="15" r="2.9"/><circle class="off" cx="135" cy="15" r="2.9"/><circle class="off" cx="5" cy="25" r="2.9"/><circle class="off" cx="15" cy="25" r="2.9"/><circle class="off" cx="25" cy="25" r="2.9"/><circle class="off" cx="35" cy="25" r="2.9"/><circle class="off" cx="45" cy="25" r="2.9"/><circle class="off" cx="55" cy="25" r="2.9"/><circle class="off" cx="65" cy="25" r="2.9"/><circle class="off" cx="75" cy="25" r="2.9"/><circle class="off" cx="85" cy="25" r="2.9"/><circle class="off" cx="95" cy="25" r="2.9"/><circle class="off" cx="125" cy="25" r="2.9"/><circle class="off" cx="135" cy="25" r="2.9"/><circle class="off" cx="5" cy="35" r="2.9"/><circle class="off" cx="15" cy="35" r="2.9"/><circle class="off" cx="25" cy="35" r="2.9"/><circle class="off" cx="35" cy="35" r="2.9"/><circle class="off" cx="45" cy="35" r="2.9"/><circle class="off" cx="55" cy="35" r="2.9"/><circle class="off" cx="65" cy="35" r="2.9"/><circle class="off" cx="75" cy="35" r="2.9"/><circle class="off" cx="85" cy="35" r="2.9"/><circle class="off" cx="95" cy="35" r="2.9"/><circle class="off" cx="105" cy="35" r="2.9"/><circle class="off" cx="115" cy="35" r="2.9"/><circle class="off" cx="125" cy="35" r="2.9"/><circle class="off" cx="135" cy="35" r="2.9"/><circle class="off" cx="5" cy="45" r="2.9"/><circle class="off" cx="15" cy="45" r="2.9"/><circle class="off" cx="35" cy="45" r="2.9"/><circle class="off" cx="65" cy="45" r="2.9"/><circle class="off" cx="75" cy="45" r="2.9"/><circle class="off" cx="85" cy="45" r="2.9"/><circle class="off" cx="95" cy="45" r="2.9"/><circle class="off" cx="115" cy="45" r="2.9"/><circle class="off" cx="125" cy="45" r="2.9"/><circle class="off" cx="5" cy="55" r="2.9"/><circle class="off" cx="15" cy="55" r="2.9"/><circle class="off" cx="45" cy="55" r="2.9"/><circle class="off" cx="55" cy="55" r="2.9"/><circle class="off" cx="65" cy="55" r="2.9"/><circle class="off" cx="95" cy="55" r="2.9"/><circle class="off" cx="115" cy="55" r="2.9"/><circle class="off" cx="5" cy="65" r="2.9"/><circle class="off" cx="15" cy="65" r="2.9"/><circle class="off" cx="25" cy="65" r="2.9"/><circle class="off" cx="35" cy="65" r="2.9"/><circle class="off" cx="45" cy="65" r="2.9"/><circle class="off" cx="55" cy="65" r="2.9"/><circle class="off" cx="75" cy="65" r="2.9"/><circle class="off" cx="85" cy="65" r="2.9"/><circle class="off" cx="95" cy="65" r="2.9"/><circle class="off" cx="105" cy="65" r="2.9"/><circle class="off" cx="115" cy="65" r="2.9"/><circle class="off" cx="125" cy="65" r="2.9"/><circle class="off" cx="135" cy="65" r="2.9"/><circle class="off" cx="5" cy="75" r="2.9"/><circle class="off" cx="15" cy="75" r="2.9"/><circle class="off" cx="25" cy="75" r="2.9"/><circle class="off" cx="45" cy="75" r="2.9"/><circle class="off" cx="75" cy="75" r="2.9"/><circle class="off" cx="85" cy="75" r="2.9"/><circle class="off" cx="95" cy="75" r="2.9"/><circle class="off" cx="105" cy="75" r="2.9"/><circle class="off" cx="115" cy="75" r="2.9"/><circle class="off" cx="125" cy="75" r="2.9"/><circle class="off" cx="25" cy="85" r="2.9"/><circle class="off" cx="35" cy="85" r="2.9"/><circle class="off" cx="45" cy="85" r="2.9"/><circle class="off" cx="75" cy="85" r="2.9"/><circle class="off" cx="95" cy="85" r="2.9"/><circle class="off" cx="115" cy="85" r="2.9"/><circle class="off" cx="125" cy="85" r="2.9"/><circle class="on" cx="25" cy="45" r="2.9"/><circle class="on" cx="5" cy="85" r="2.9"/><circle class="on" cx="25" cy="55" r="2.9"/><circle class="on" cx="135" cy="75" r="2.9"/><circle class="on" cx="85" cy="85" r="2.9"/><circle class="on" cx="35" cy="75" r="2.9"/><circle class="on" cx="45" cy="45" r="2.9"/><circle class="on" cx="135" cy="85" r="2.9"/><circle class="on" cx="105" cy="45" r="2.9"/><circle class="on" cx="105" cy="85" r="2.9"/><circle class="on" cx="75" cy="55" r="2.9"/><circle class="on" cx="105" cy="15" r="2.9"/><circle class="on" cx="95" cy="15" r="2.9"/><circle class="on" cx="65" cy="75" r="2.9"/><circle class="on" cx="55" cy="85" r="2.9"/><circle class="on" cx="55" cy="45" r="2.9"/><circle class="on" cx="125" cy="55" r="2.9"/><circle class="on" cx="105" cy="55" r="2.9"/><circle class="on" cx="55" cy="75" r="2.9"/><circle class="on" cx="15" cy="85" r="2.9"/><circle class="on" cx="125" cy="5" r="2.9"/><circle class="on" cx="65" cy="85" r="2.9"/><circle class="on" cx="115" cy="25" r="2.9"/><circle class="on" cx="45" cy="15" r="2.9"/><circle class="on" cx="115" cy="5" r="2.9"/><circle class="on" cx="135" cy="45" r="2.9"/><circle class="on" cx="65" cy="65" r="2.9"/><circle class="on" cx="135" cy="55" r="2.9"/><circle class="on" cx="55" cy="5" r="2.9"/><circle class="on" cx="85" cy="55" r="2.9"/><path class="bug" d="M32 52l6 6m0-6l-6 6"/><circle class="hit" cx="105" cy="25" r="7.5"/><path class="bug" d="M102 22l6 6m0-6l-6 6"/></svg><h2 class="panel-name">プロパティベーステスト</h2><p>乱数で選んだ多くの入力</p><p class="tools">fast-check、TanStack Oracles</p></div>
+<div class="panel"><svg class="field" viewBox="0 0 140 90" role="img" aria-label="囲いの中の点がすべて調べられ、中のバグは見つかり、外のバグは残る"><circle class="off" cx="5" cy="5" r="2.9"/><circle class="off" cx="15" cy="5" r="2.9"/><circle class="off" cx="25" cy="5" r="2.9"/><circle class="off" cx="35" cy="5" r="2.9"/><circle class="off" cx="45" cy="5" r="2.9"/><circle class="off" cx="55" cy="5" r="2.9"/><circle class="off" cx="65" cy="5" r="2.9"/><circle class="off" cx="75" cy="5" r="2.9"/><circle class="off" cx="85" cy="5" r="2.9"/><circle class="off" cx="95" cy="5" r="2.9"/><circle class="off" cx="105" cy="5" r="2.9"/><circle class="off" cx="115" cy="5" r="2.9"/><circle class="off" cx="125" cy="5" r="2.9"/><circle class="off" cx="135" cy="5" r="2.9"/><circle class="off" cx="5" cy="15" r="2.9"/><circle class="off" cx="15" cy="15" r="2.9"/><circle class="off" cx="25" cy="15" r="2.9"/><circle class="off" cx="35" cy="15" r="2.9"/><circle class="off" cx="45" cy="15" r="2.9"/><circle class="off" cx="55" cy="15" r="2.9"/><circle class="off" cx="65" cy="15" r="2.9"/><circle class="off" cx="75" cy="15" r="2.9"/><circle class="off" cx="85" cy="15" r="2.9"/><circle class="off" cx="95" cy="15" r="2.9"/><circle class="off" cx="105" cy="15" r="2.9"/><circle class="off" cx="115" cy="15" r="2.9"/><circle class="off" cx="125" cy="15" r="2.9"/><circle class="off" cx="135" cy="15" r="2.9"/><circle class="off" cx="65" cy="25" r="2.9"/><circle class="off" cx="75" cy="25" r="2.9"/><circle class="off" cx="85" cy="25" r="2.9"/><circle class="off" cx="95" cy="25" r="2.9"/><circle class="off" cx="115" cy="25" r="2.9"/><circle class="off" cx="125" cy="25" r="2.9"/><circle class="off" cx="135" cy="25" r="2.9"/><circle class="off" cx="65" cy="35" r="2.9"/><circle class="off" cx="75" cy="35" r="2.9"/><circle class="off" cx="85" cy="35" r="2.9"/><circle class="off" cx="95" cy="35" r="2.9"/><circle class="off" cx="105" cy="35" r="2.9"/><circle class="off" cx="115" cy="35" r="2.9"/><circle class="off" cx="125" cy="35" r="2.9"/><circle class="off" cx="135" cy="35" r="2.9"/><circle class="off" cx="65" cy="45" r="2.9"/><circle class="off" cx="75" cy="45" r="2.9"/><circle class="off" cx="85" cy="45" r="2.9"/><circle class="off" cx="95" cy="45" r="2.9"/><circle class="off" cx="105" cy="45" r="2.9"/><circle class="off" cx="115" cy="45" r="2.9"/><circle class="off" cx="125" cy="45" r="2.9"/><circle class="off" cx="135" cy="45" r="2.9"/><circle class="off" cx="65" cy="55" r="2.9"/><circle class="off" cx="75" cy="55" r="2.9"/><circle class="off" cx="85" cy="55" r="2.9"/><circle class="off" cx="95" cy="55" r="2.9"/><circle class="off" cx="105" cy="55" r="2.9"/><circle class="off" cx="115" cy="55" r="2.9"/><circle class="off" cx="125" cy="55" r="2.9"/><circle class="off" cx="135" cy="55" r="2.9"/><circle class="off" cx="65" cy="65" r="2.9"/><circle class="off" cx="75" cy="65" r="2.9"/><circle class="off" cx="85" cy="65" r="2.9"/><circle class="off" cx="95" cy="65" r="2.9"/><circle class="off" cx="105" cy="65" r="2.9"/><circle class="off" cx="115" cy="65" r="2.9"/><circle class="off" cx="125" cy="65" r="2.9"/><circle class="off" cx="135" cy="65" r="2.9"/><circle class="off" cx="65" cy="75" r="2.9"/><circle class="off" cx="75" cy="75" r="2.9"/><circle class="off" cx="85" cy="75" r="2.9"/><circle class="off" cx="95" cy="75" r="2.9"/><circle class="off" cx="105" cy="75" r="2.9"/><circle class="off" cx="115" cy="75" r="2.9"/><circle class="off" cx="125" cy="75" r="2.9"/><circle class="off" cx="135" cy="75" r="2.9"/><circle class="off" cx="5" cy="85" r="2.9"/><circle class="off" cx="15" cy="85" r="2.9"/><circle class="off" cx="25" cy="85" r="2.9"/><circle class="off" cx="35" cy="85" r="2.9"/><circle class="off" cx="45" cy="85" r="2.9"/><circle class="off" cx="55" cy="85" r="2.9"/><circle class="off" cx="65" cy="85" r="2.9"/><circle class="off" cx="75" cy="85" r="2.9"/><circle class="off" cx="85" cy="85" r="2.9"/><circle class="off" cx="95" cy="85" r="2.9"/><circle class="off" cx="105" cy="85" r="2.9"/><circle class="off" cx="115" cy="85" r="2.9"/><circle class="off" cx="125" cy="85" r="2.9"/><circle class="off" cx="135" cy="85" r="2.9"/><rect class="fence" x="0.8" y="20.8" width="58.4" height="58.4" rx="3"/><circle class="on" cx="5" cy="25" r="2.9"/><circle class="on" cx="5" cy="35" r="2.9"/><circle class="on" cx="5" cy="45" r="2.9"/><circle class="on" cx="5" cy="55" r="2.9"/><circle class="on" cx="5" cy="65" r="2.9"/><circle class="on" cx="5" cy="75" r="2.9"/><circle class="on" cx="15" cy="25" r="2.9"/><circle class="on" cx="15" cy="35" r="2.9"/><circle class="on" cx="15" cy="45" r="2.9"/><circle class="on" cx="15" cy="55" r="2.9"/><circle class="on" cx="15" cy="65" r="2.9"/><circle class="on" cx="15" cy="75" r="2.9"/><circle class="on" cx="25" cy="25" r="2.9"/><circle class="on" cx="25" cy="35" r="2.9"/><circle class="on" cx="25" cy="45" r="2.9"/><circle class="on" cx="25" cy="55" r="2.9"/><circle class="on" cx="25" cy="65" r="2.9"/><circle class="on" cx="25" cy="75" r="2.9"/><circle class="on" cx="35" cy="25" r="2.9"/><circle class="on" cx="35" cy="35" r="2.9"/><circle class="on" cx="35" cy="45" r="2.9"/><circle class="on" cx="35" cy="65" r="2.9"/><circle class="on" cx="35" cy="75" r="2.9"/><circle class="on" cx="45" cy="25" r="2.9"/><circle class="on" cx="45" cy="35" r="2.9"/><circle class="on" cx="45" cy="45" r="2.9"/><circle class="on" cx="45" cy="55" r="2.9"/><circle class="on" cx="45" cy="65" r="2.9"/><circle class="on" cx="45" cy="75" r="2.9"/><circle class="on" cx="55" cy="25" r="2.9"/><circle class="on" cx="55" cy="35" r="2.9"/><circle class="on" cx="55" cy="45" r="2.9"/><circle class="on" cx="55" cy="55" r="2.9"/><circle class="on" cx="55" cy="65" r="2.9"/><circle class="on" cx="55" cy="75" r="2.9"/><circle class="hit" cx="35" cy="55" r="7.5"/><path class="bug" d="M32 52l6 6m0-6l-6 6"/><path class="bug" d="M102 22l6 6m0-6l-6 6"/></svg><h2 class="panel-name">モデル検査</h2><p>決めた範囲は、漏れなく全部</p><p class="tools">tla-ts、react-tla</p></div>
+<div class="panel"><svg class="field" viewBox="0 0 140 90" role="img" aria-label="すべての点が調べられ、バグは2つとも見つかる"><circle class="on" cx="5" cy="5" r="2.9"/><circle class="on" cx="15" cy="5" r="2.9"/><circle class="on" cx="25" cy="5" r="2.9"/><circle class="on" cx="35" cy="5" r="2.9"/><circle class="on" cx="45" cy="5" r="2.9"/><circle class="on" cx="55" cy="5" r="2.9"/><circle class="on" cx="65" cy="5" r="2.9"/><circle class="on" cx="75" cy="5" r="2.9"/><circle class="on" cx="85" cy="5" r="2.9"/><circle class="on" cx="95" cy="5" r="2.9"/><circle class="on" cx="105" cy="5" r="2.9"/><circle class="on" cx="115" cy="5" r="2.9"/><circle class="on" cx="125" cy="5" r="2.9"/><circle class="on" cx="135" cy="5" r="2.9"/><circle class="on" cx="5" cy="15" r="2.9"/><circle class="on" cx="15" cy="15" r="2.9"/><circle class="on" cx="25" cy="15" r="2.9"/><circle class="on" cx="35" cy="15" r="2.9"/><circle class="on" cx="45" cy="15" r="2.9"/><circle class="on" cx="55" cy="15" r="2.9"/><circle class="on" cx="65" cy="15" r="2.9"/><circle class="on" cx="75" cy="15" r="2.9"/><circle class="on" cx="85" cy="15" r="2.9"/><circle class="on" cx="95" cy="15" r="2.9"/><circle class="on" cx="105" cy="15" r="2.9"/><circle class="on" cx="115" cy="15" r="2.9"/><circle class="on" cx="125" cy="15" r="2.9"/><circle class="on" cx="135" cy="15" r="2.9"/><circle class="on" cx="5" cy="25" r="2.9"/><circle class="on" cx="15" cy="25" r="2.9"/><circle class="on" cx="25" cy="25" r="2.9"/><circle class="on" cx="35" cy="25" r="2.9"/><circle class="on" cx="45" cy="25" r="2.9"/><circle class="on" cx="55" cy="25" r="2.9"/><circle class="on" cx="65" cy="25" r="2.9"/><circle class="on" cx="75" cy="25" r="2.9"/><circle class="on" cx="85" cy="25" r="2.9"/><circle class="on" cx="95" cy="25" r="2.9"/><circle class="on" cx="115" cy="25" r="2.9"/><circle class="on" cx="125" cy="25" r="2.9"/><circle class="on" cx="135" cy="25" r="2.9"/><circle class="on" cx="5" cy="35" r="2.9"/><circle class="on" cx="15" cy="35" r="2.9"/><circle class="on" cx="25" cy="35" r="2.9"/><circle class="on" cx="35" cy="35" r="2.9"/><circle class="on" cx="45" cy="35" r="2.9"/><circle class="on" cx="55" cy="35" r="2.9"/><circle class="on" cx="65" cy="35" r="2.9"/><circle class="on" cx="75" cy="35" r="2.9"/><circle class="on" cx="85" cy="35" r="2.9"/><circle class="on" cx="95" cy="35" r="2.9"/><circle class="on" cx="105" cy="35" r="2.9"/><circle class="on" cx="115" cy="35" r="2.9"/><circle class="on" cx="125" cy="35" r="2.9"/><circle class="on" cx="135" cy="35" r="2.9"/><circle class="on" cx="5" cy="45" r="2.9"/><circle class="on" cx="15" cy="45" r="2.9"/><circle class="on" cx="25" cy="45" r="2.9"/><circle class="on" cx="35" cy="45" r="2.9"/><circle class="on" cx="45" cy="45" r="2.9"/><circle class="on" cx="55" cy="45" r="2.9"/><circle class="on" cx="65" cy="45" r="2.9"/><circle class="on" cx="75" cy="45" r="2.9"/><circle class="on" cx="85" cy="45" r="2.9"/><circle class="on" cx="95" cy="45" r="2.9"/><circle class="on" cx="105" cy="45" r="2.9"/><circle class="on" cx="115" cy="45" r="2.9"/><circle class="on" cx="125" cy="45" r="2.9"/><circle class="on" cx="135" cy="45" r="2.9"/><circle class="on" cx="5" cy="55" r="2.9"/><circle class="on" cx="15" cy="55" r="2.9"/><circle class="on" cx="25" cy="55" r="2.9"/><circle class="on" cx="45" cy="55" r="2.9"/><circle class="on" cx="55" cy="55" r="2.9"/><circle class="on" cx="65" cy="55" r="2.9"/><circle class="on" cx="75" cy="55" r="2.9"/><circle class="on" cx="85" cy="55" r="2.9"/><circle class="on" cx="95" cy="55" r="2.9"/><circle class="on" cx="105" cy="55" r="2.9"/><circle class="on" cx="115" cy="55" r="2.9"/><circle class="on" cx="125" cy="55" r="2.9"/><circle class="on" cx="135" cy="55" r="2.9"/><circle class="on" cx="5" cy="65" r="2.9"/><circle class="on" cx="15" cy="65" r="2.9"/><circle class="on" cx="25" cy="65" r="2.9"/><circle class="on" cx="35" cy="65" r="2.9"/><circle class="on" cx="45" cy="65" r="2.9"/><circle class="on" cx="55" cy="65" r="2.9"/><circle class="on" cx="65" cy="65" r="2.9"/><circle class="on" cx="75" cy="65" r="2.9"/><circle class="on" cx="85" cy="65" r="2.9"/><circle class="on" cx="95" cy="65" r="2.9"/><circle class="on" cx="105" cy="65" r="2.9"/><circle class="on" cx="115" cy="65" r="2.9"/><circle class="on" cx="125" cy="65" r="2.9"/><circle class="on" cx="135" cy="65" r="2.9"/><circle class="on" cx="5" cy="75" r="2.9"/><circle class="on" cx="15" cy="75" r="2.9"/><circle class="on" cx="25" cy="75" r="2.9"/><circle class="on" cx="35" cy="75" r="2.9"/><circle class="on" cx="45" cy="75" r="2.9"/><circle class="on" cx="55" cy="75" r="2.9"/><circle class="on" cx="65" cy="75" r="2.9"/><circle class="on" cx="75" cy="75" r="2.9"/><circle class="on" cx="85" cy="75" r="2.9"/><circle class="on" cx="95" cy="75" r="2.9"/><circle class="on" cx="105" cy="75" r="2.9"/><circle class="on" cx="115" cy="75" r="2.9"/><circle class="on" cx="125" cy="75" r="2.9"/><circle class="on" cx="135" cy="75" r="2.9"/><circle class="on" cx="5" cy="85" r="2.9"/><circle class="on" cx="15" cy="85" r="2.9"/><circle class="on" cx="25" cy="85" r="2.9"/><circle class="on" cx="35" cy="85" r="2.9"/><circle class="on" cx="45" cy="85" r="2.9"/><circle class="on" cx="55" cy="85" r="2.9"/><circle class="on" cx="65" cy="85" r="2.9"/><circle class="on" cx="75" cy="85" r="2.9"/><circle class="on" cx="85" cy="85" r="2.9"/><circle class="on" cx="95" cy="85" r="2.9"/><circle class="on" cx="105" cy="85" r="2.9"/><circle class="on" cx="115" cy="85" r="2.9"/><circle class="on" cx="125" cy="85" r="2.9"/><circle class="on" cx="135" cy="85" r="2.9"/><circle class="hit" cx="35" cy="55" r="7.5"/><path class="bug" d="M32 52l6 6m0-6l-6 6"/><circle class="hit" cx="105" cy="25" r="7.5"/><path class="bug" d="M102 22l6 6m0-6l-6 6"/></svg><h2 class="panel-name">定理証明</h2><p>すべての入力</p><p class="tools">Lean、bend2、rattle</p></div>
+</div>
+<figcaption><span class="key"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="bug" d="M5 5l6 6m0-6l-6 6"/></svg>バグのある入力</span><span class="key"><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="hit" cx="8" cy="8" r="7"/><path class="bug" d="M5 5l6 6m0-6l-6 6"/></svg>見つけたバグ</span><span>模式図です。乱数でどのバグに当たるかは、運しだいです。ミューテーションテストは向きが逆で、わざとバグを植えて、テストが見つけるかを試します。poteto langは未公開のため、置く場所がわかりません。</span></figcaption>
+</figure>
+<div class="layout">
+<nav class="toc wide" aria-label="目次"><ol>
+<li><a href="#overview">全体像</a></li>
+<li><a href="#methods">手法</a><ol><li><a href="#formal-verification">形式検証</a></li><li><a href="#property-based-testing">プロパティベーステスト</a></li><li><a href="#mutation-testing">ミューテーションテスト</a></li></ol></li>
+<li><a href="#typescript-tools">TypeScriptで使うツール</a><ol><li><a href="#fast-check">fast-check</a></li><li><a href="#tanstack-oracles">TanStack Oracles</a></li><li><a href="#tla-ts">tla-ts</a></li><li><a href="#react-tla">react-tla</a></li></ol></li>
+<li><a href="#proof-languages">証明を書く言語</a><ol><li><a href="#lean">Lean</a></li><li><a href="#bend2">bend2</a></li><li><a href="#rattle">rattle</a></li><li><a href="#poteto-lang">poteto lang</a></li></ol></li>
+<li><a href="#choosing">使い分け</a></li>
+</ol></nav>
+<details class="toc narrow"><summary>目次</summary><ol>
+<li><a href="#overview">全体像</a></li>
+<li><a href="#methods">手法</a><ol><li><a href="#formal-verification">形式検証</a></li><li><a href="#property-based-testing">プロパティベーステスト</a></li><li><a href="#mutation-testing">ミューテーションテスト</a></li></ol></li>
+<li><a href="#typescript-tools">TypeScriptで使うツール</a><ol><li><a href="#fast-check">fast-check</a></li><li><a href="#tanstack-oracles">TanStack Oracles</a></li><li><a href="#tla-ts">tla-ts</a></li><li><a href="#react-tla">react-tla</a></li></ol></li>
+<li><a href="#proof-languages">証明を書く言語</a><ol><li><a href="#lean">Lean</a></li><li><a href="#bend2">bend2</a></li><li><a href="#rattle">rattle</a></li><li><a href="#poteto-lang">poteto lang</a></li></ol></li>
+<li><a href="#choosing">使い分け</a></li>
+</ol></details>
+<article>
+<h2 id="overview">全体像</h2>
+<table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th scope="col" role="columnheader">手法</th>
+<th scope="col" role="columnheader">確かめ方</th>
+<th scope="col" role="columnheader">通ったときに言えること</th>
+<th scope="col" role="columnheader">言えないこと</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">いつものテスト</th>
+<td role="cell" data-label="確かめ方">人が選んだ例を試す</td>
+<td role="cell" data-label="通ったときに言えること">その例では動く</td>
+<td role="cell" data-label="言えないこと">選ばなかった入力のこと</td></tr>
+<tr role="row"><th scope="row" role="rowheader">プロパティベーステスト</th>
+<td role="cell" data-label="確かめ方">性質を書き、乱数で多数の入力を試す</td>
+<td role="cell" data-label="通ったときに言えること">試した入力では性質が破れなかった</td>
+<td role="cell" data-label="言えないこと">試していない入力のこと</td></tr>
+<tr role="row"><th scope="row" role="rowheader">モデル検査（形式検証）</th>
+<td role="cell" data-label="確かめ方">決めた範囲の状態をすべて調べる</td>
+<td role="cell" data-label="通ったときに言えること">その範囲に違反はない</td>
+<td role="cell" data-label="言えないこと">範囲の外のこと</td></tr>
+<tr role="row"><th scope="row" role="rowheader">定理証明（形式検証）</th>
+<td role="cell" data-label="確かめ方">数学の証明を書き、機械が検査する</td>
+<td role="cell" data-label="通ったときに言えること">書いた仕様は、前提のもとで常に成り立つ</td>
+<td role="cell" data-label="言えないこと">仕様が意図どおりかどうか</td></tr>
+<tr role="row"><th scope="row" role="rowheader">ミューテーションテスト</th>
+<td role="cell" data-label="確かめ方">コードをわざと壊し、テストが落ちるかを見る</td>
+<td role="cell" data-label="通ったときに言えること">テストがその壊し方に気づける</td>
+<td role="cell" data-label="言えないこと">コードが正しいかどうか</td></tr>
+</tbody>
+</table>
+<p>ミューテーションテストだけは向きが違い、コードではなくテストの強さを測ります。</p>
+<table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th scope="col" role="columnheader">名前</th>
+<th scope="col" role="columnheader">何か</th>
+<th scope="col" role="columnheader">属する手法</th>
+<th scope="col" role="columnheader">成熟度</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">fast-check</th>
+<td role="cell" data-label="何か">JS/TSのテスト用ライブラリ</td>
+<td role="cell" data-label="属する手法">プロパティベーステスト</td>
+<td role="cell" data-label="成熟度">実績あり。jestなどで使用</td></tr>
+<tr role="row"><th scope="row" role="rowheader">TanStack Oracles</th>
+<td role="cell" data-label="何か">仕様とコードを突き合わせる枠組み</td>
+<td role="cell" data-label="属する手法">プロパティベース + ミューテーション</td>
+<td role="cell" data-label="成熟度">早期プレビュー（12月3日発表）</td></tr>
+<tr role="row"><th scope="row" role="rowheader">tla-ts</th>
+<td role="cell" data-label="何か">TSをTLA+に変換して調べるツール</td>
+<td role="cell" data-label="属する手法">モデル検査</td>
+<td role="cell" data-label="成熟度">研究プロジェクト</td></tr>
+<tr role="row"><th scope="row" role="rowheader">react-tla</th>
+<td role="cell" data-label="何か">Reactの挙動のTLA+モデル集と検査ツール</td>
+<td role="cell" data-label="属する手法">モデル検査</td>
+<td role="cell" data-label="成熟度">0.0.1（12月下旬公開）</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Lean</th>
+<td role="cell" data-label="何か">証明を書けるプログラミング言語</td>
+<td role="cell" data-label="属する手法">定理証明</td>
+<td role="cell" data-label="成熟度">実績あり。AWSのCedarなどで使用</td></tr>
+<tr role="row"><th scope="row" role="rowheader">bend2</th>
+<td role="cell" data-label="何か">守るべき法則の証明を求める言語</td>
+<td role="cell" data-label="属する手法">定理証明</td>
+<td role="cell" data-label="成熟度">若い（9月発表、2.0.41）</td></tr>
+<tr role="row"><th scope="row" role="rowheader">rattle</th>
+<td role="cell" data-label="何か">機械語まで検証するRust風の言語</td>
+<td role="cell" data-label="属する手法">定理証明</td>
+<td role="cell" data-label="成熟度">研究プレビュー（12月17日公開）</td></tr>
+<tr role="row"><th scope="row" role="rowheader">poteto lang</th>
+<td role="cell" data-label="何か">potetoが開発中の言語（仮の呼び名）</td>
+<td role="cell" data-label="属する手法">未公開のため不明</td>
+<td role="cell" data-label="成熟度">未公開</td></tr>
+</tbody>
+</table>
+<h2 id="methods">手法</h2>
+<h3 id="formal-verification" class="marked"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-model"/></svg><span>形式検証</span></h3>
+<p>形式検証は、プログラムや設計が仕様を満たすことを、数学的な方法で確かめる取り組みの総称です。大きく2つに分かれます。</p>
+<dl class="facts">
+<div><dt>モデル検査</dt><dd>ありうる状態を機械がしらみつぶしに調べます。違反があれば、そこに至る手順が反例として出ます。証明は書かなくて済みますが、状態の数が爆発しやすいので範囲を区切ります。</dd></div>
+<div><dt>定理証明</dt><dd>人やAIが証明を書き、小さな検査器が正しさを確認します。無限の入力も扱えますが、手間は大きくなります。</dd></div>
+</dl>
+<dl class="facts">
+<div><dt>向く場面</dt><dd>並行処理、リトライ、二重送信、権限、お金の計算のように、まれな順序や境界で大きな問題になる部分です。</dd></div>
+<div><dt>限界</dt><dd>仕様に書かなかったことは守られません。「残高が負にならない」だけを証明しても、送金でお金が消えるバグは素通りします。</dd></div>
+</dl>
+<p class="refs">参考: <a href="https://hillelwayne.com/post/why-dont-people-use-formal-methods/">Hillel Wayneの解説</a>、<a href="https://learntla.com/intro/conceptual-overview.html">Learn TLA+の概念説明</a></p>
+<h3 id="property-based-testing" class="marked"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-random"/></svg><span>プロパティベーステスト</span></h3>
+<p>「この入力ならこの出力」ではなく、「どんな入力でもこうなるはず」という性質を書くテストです。ライブラリが入力を大量に作り、破れる例を見つけると、人が読める小さな例まで縮めて見せます。この縮小をshrinkingと呼びます。</p>
+<dl class="facts">
+<div><dt>性質の見つけ方</dt><dd><ul>
+<li>往復して元に戻る（保存して読み込む、エンコードしてデコードする）</li>
+<li>常に守られる（合計が変わらない、並び順が正しい）</li>
+<li>単純だが遅い実装と結果が一致する</li>
+</ul></dd></div>
+<div><dt>向く場面</dt><dd>変換、並べ替え、日付や金額の計算、パーサーです。</dd></div>
+<div><dt>限界</dt><dd>乱数で試すだけなので、証明にはなりません。弱い性質を書くと、バグがあっても通ります。</dd></div>
+</dl>
+<p class="refs">参考: <a href="https://fast-check.dev/docs/introduction/what-is-property-based-testing/">fast-checkの概念説明</a></p>
+<h3 id="mutation-testing" class="marked"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-mutant"/></svg><span>ミューテーションテスト</span></h3>
+<p>コードを自動で少しだけ壊し、テストが落ちるかを調べます。壊したコードをミュータントと呼び、テストが落ちれば「倒した」、通ってしまえば「生き残った」と数えます。</p>
+<pre tabindex="0"><code><span class="c">// 5,000円以上で送料無料</span>
+const shippingFee = (total: number) =&gt; (total &gt;= 5000 ? 0 : 500);</code></pre>
+<p>3,000円と8,000円だけをテストすると、カバレッジは100%になります。それでも <code>&gt;=</code> を <code>&gt;</code> に変えたミュータントは生き残ります。5,000円ちょうどのテストが抜けているからです。</p>
+<p>スコアは「検出した数 ÷ 有効なミュータントの数 × 100」です。JS/TSでは <a href="https://stryker-mutator.io/docs/stryker-js/introduction/">StrykerJS</a> が定番で、<code>npm init stryker@latest</code> で設定し、<code>npx stryker run</code> で実行します。</p>
+<dl class="facts">
+<div><dt>向く場面</dt><dd>カバレッジは高いのにバグが漏れるとき、AIが書いたテストの質を確かめたいときです。</dd></div>
+<div><dt>限界</dt><dd>壊すたびにテストを走らせるので時間がかかります。挙動が変わらない壊し方（等価ミュータント）は倒せないため、100%を目標にする必要はありません。</dd></div>
+</dl>
+<p class="refs">参考: <a href="https://stryker-mutator.io/blog/introduction-to-mutation-testing/">Strykerの入門記事</a>、<a href="https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/">スコアの定義</a></p>
+<h2 id="typescript-tools">TypeScriptで使うツール</h2>
+<h3 id="fast-check" class="marked"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-random"/></svg><span>fast-check</span></h3>
+<p>JavaScript/TypeScript向けのプロパティベーステストのライブラリです。JestやVitestなど、いつものテストの中で使えます。</p>
+<pre tabindex="0"><code>import fc from &#39;fast-check&#39;;
+import { expect, test } from &#39;vitest&#39;;
+
+const sortNumbers = (xs: number[]) =&gt; [...xs].sort(); <span class="c">// バグあり</span>
+
+test(&#39;小さい順に並ぶ&#39;, () =&gt; {
+  fc.assert(
+    fc.property(fc.array(fc.integer()), (xs) =&gt; {
+      const sorted = sortNumbers(xs);
+      for (let i = 1; i &lt; sorted.length; i++) {
+        expect(sorted[i - 1]).toBeLessThanOrEqual(sorted[i]);
+      }
+    }),
+  );
+});</code></pre>
+<p><code>sort()</code> は数値を文字列として比べるので、<code>[2, 10]</code> が <code>[10, 2]</code> になります。人が例を選ぶと見落としやすいバグです。</p>
+<dl class="facts">
+<div><dt>できること</dt><dd>1つの性質につき、既定で100通りを試します。操作の列をランダムに作るモデルベーステスト（<code>fc.commands</code>）や、非同期処理の競合を探す機能もあります。</dd></div>
+<div><dt>成熟度</dt><dd>MITライセンスで、jestやramdaなどが使っています。5系にはNode.js 22.12以上が必要です。</dd></div>
+</dl>
+<p class="refs">参考: <a href="https://fast-check.dev/docs/introduction/getting-started/">導入手順</a>、<a href="https://fast-check.dev/docs/advanced/model-based-testing/">モデルベーステスト</a>、<a href="https://github.com/dubzzz/fast-check">リポジトリ</a></p>
+<h3 id="tanstack-oracles" class="marked"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-random"/></svg><span>TanStack Oracles</span></h3>
+<p>期待する動作を「法則」として書き、本番コードと単純な別実装（モデル）に同じ操作を与えて、答えを比べる枠組みです。内部でfast-checkの乱数生成を使い、さらに本番コードをわざと壊して、法則が気づけるかも調べます。プロパティベーステストとミューテーションテストを一つにまとめたものと考えるとわかりやすいです。</p>
+<pre tabindex="0"><code>oracleProperty({
+  id: &#39;top-open-tasks&#39;,
+  law: topTasksLaw,  <span class="c">// 守るべき約束と、保証しない範囲</span>
+  histories: taskHistories,  <span class="c">// 操作の列の作り方</span>
+  model: expectedTaskResults, <span class="c">// 単純な別実装</span>
+  driver: driveTaskQuery,  <span class="c">// 本番コードを動かす</span>
+  check: checkTaskResults,  <span class="c">// 2つの答えを比べる</span>
+});</code></pre>
+<p>公式ブログの例から、構成だけを抜き出したものです。各部品は自分で書きます。</p>
+<dl class="facts">
+<div><dt>使い方</dt><dd>公式は、AIエージェントに専用のスキルを読ませて始める方法を勧めています。見逃しは <code>oracle-gaps</code> コマンドで調べます。</dd></div>
+<div><dt>向く場面</dt><dd>キャッシュ、並び替え、同期など、状態を持つロジックです。</dd></div>
+<div><dt>限界</dt><dd>モデル自体が間違っていることもあります。不一致が出たら、どちらが正しいかは人が決めます。</dd></div>
+<div><dt>成熟度</dt><dd>2026年12月3日発表の早期プレビューで、確認できた版は0.0.11です。APIは変わる可能性があります。</dd></div>
+</dl>
+<p class="refs">参考: <a href="https://tanstack.com/blog/introducing-tanstack-oracles">発表記事</a>、<a href="https://tanstack.com/oracles/latest/docs/try-oracles">始め方</a>、<a href="https://azukiazusa.dev/blog/tanstack-oracles">azukiazusaさんの日本語の入門記事</a></p>
+<h3 id="tla-ts" class="marked"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-model"/></svg><span>tla-ts</span></h3>
+<p>TypeScriptのファイルをTLA+という仕様記述言語に変換し、ありうる状態をすべて調べるツールです。作者はAiden Baiで、npmのパッケージ名は <code>tla</code> です。</p>
+<pre tabindex="0"><code><span class="c">// counter.ts（公式READMEの例）</span>
+let count = 0;  <span class="c">// 状態</span>
+export const increment = () =&gt; { count += 1; };  <span class="c">// 操作</span>
+export const small = () =&gt; count &lt; 3;  <span class="c">// 常に守るべき条件</span></code></pre>
+<p><code>npx tla counter.ts</code> を実行すると、<code>increment</code> を3回呼ぶと <code>small</code> が破れる、という手順が表示されます。トップレベルの <code>let</code> が状態、値を変える関数が操作、真偽値を返す関数が守るべき条件になります。</p>
+<dl class="facts">
+<div><dt>向く場面</dt><dd>reducer、状態機械、二重送信やリトライの制御です。TLA+を覚えずに、手元のコードでモデル検査を試せます。</dd></div>
+<div><dt>限界</dt><dd><ul>
+<li>既定では、数値は−3から3、文字列は3種類、配列は長さ3までしか試しません。</li>
+<li>扱えない関数は飛ばされ、それでも成功扱いで終わることがあります。出力を読む必要があります。</li>
+<li>通っても、範囲の外や、書かなかった条件については何も言えません。</li>
+</ul></dd></div>
+<div><dt>成熟度</dt><dd>公式サイトが研究プロジェクトとしています。MITライセンスで、更新は毎日のようにあります。</dd></div>
+</dl>
+<p class="refs">参考: <a href="https://github.com/aidenybai/tla-ts">リポジトリ</a>、<a href="https://tla-ts.com/docs/quickstart">最初の一歩</a>、<a href="https://tla-ts.com/docs/types-and-bounds">型ごとの範囲</a>、<a href="https://tla-ts.com/docs/limits">限界</a></p>
+<h3 id="react-tla" class="marked"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-model"/></svg><span>react-tla</span></h3>
+<p>Reactの挙動をTLA+のモデルとして書き起こし、ライブラリやアプリのコードがReactの約束どおりに動くかを調べるための道具一式です。作者はkitten（Phil Plückthun）で、npmのパッケージ名は <code>@0no-co/react-tla</code> です。tla-tsとは別のプロジェクトです。</p>
+<pre tabindex="0"><code>npm install --save-dev @0no-co/react-tla
+./node_modules/.bin/react-tla explain useState --walk</code></pre>
+<p><code>explain</code> は、そのAPIについて調べた結果と根拠をたどるコマンドです。検査そのものは実行しません。</p>
+<dl class="facts">
+<div><dt>向く場面</dt><dd>状態管理ライブラリ、<code>useSyncExternalStore</code> を使う自作ストア、Suspenseや並行レンダリングが絡む不具合の調査です。</dd></div>
+<div><dt>限界</dt><dd>調べるのは決めた範囲だけです。自作のフックを検査するには、自分でモデルを書く必要がありそうです（READMEからの推測です）。普通の画面を作るだけなら、まだ必要ありません。</dd></div>
+<div><dt>成熟度</dt><dd>0.0.1で、2026年12月下旬に公開されたばかりです。Node.js 22以上が必要です。</dd></div>
+</dl>
+<p class="refs">参考: <a href="https://github.com/kitten/react-tla">リポジトリ</a></p>
+<h2 id="proof-languages">証明を書く言語</h2>
+<h3 id="lean" class="marked"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-proof"/></svg><span>Lean</span></h3>
+<p>プログラムと、その正しさの証明を、同じ言語で書けるプログラミング言語です。証明は小さな核（カーネル）が検査するので、証明をAIが書いても、検査に通れば信頼できます。数学の定理の形式化でも広く使われています。</p>
+<pre tabindex="0"><code>def myMax (a b : Nat) : Nat := if a &lt; b then b else a
+
+<span class="c">-- どんな自然数 a, b でも、a は myMax a b 以下</span>
+theorem left_le_myMax (a b : Nat) : a ≤ myMax a b := by
+  unfold myMax
+  split &lt;;&gt; omega</code></pre>
+<p>theorem から後ろが、主張とその証明です。テストと違い、自然数すべてについて一度に確かめています。</p>
+<dl class="facts">
+<div><dt>向く場面</dt><dd>アルゴリズムの核、認可のルール、数学です。AWSは認可ポリシー言語Cedarの検証に使っています。</dd></div>
+<div><dt>限界</dt><dd>学ぶのに時間がかかります。TypeScriptのコードをそのまま検証できるわけではなく、Leanで書き直したモデルについての証明になります。</dd></div>
+<div><dt>成熟度</dt><dd>今回の11項目の中で、証明を書く言語としては最も実績があります。12月24日時点の安定版は4.37.1です。</dd></div>
+</dl>
+<p class="refs">参考: <a href="https://lean-lang.org/about">Leanについて</a>、<a href="https://lean-lang.org/learn">学習資料の一覧</a></p>
+<h3 id="bend2" class="marked"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-proof"/></svg><span>bend2</span></h3>
+<p>「AIの間違いを証明で止める」ことを掲げる言語です。Victor Taelin（HigherOrderCO）のBendの後継ですが、中身は新しい言語で、Bend 1のプログラムは動きません。</p>
+<pre tabindex="0"><code>law add_zero:
+  for x: Nat
+  {Nat.add(x, 0n) == x : Nat}</code></pre>
+<p>公式READMEの例で、「どんな自然数でも、0を足すと元のまま」という法則です。同じ名前の <code>def</code> に証明を書きます。守りたい法則を <code>LAWS.bend</code> にまとめておくと、証明が通らない変更はコンパイラが拒みます。</p>
+<dl class="facts">
+<div><dt>特徴</dt><dd>C、JavaScript、Metal、CUDAに変換でき、分割できる計算を自動で並列にします。</dd></div>
+<div><dt>限界</dt><dd><ul>
+<li>標準ライブラリが小さく、JSONやHTTP、正規表現はまだありません。</li>
+<li>READMEは、コンパイラの99%をAIが書き、監査は終わっていないと明記しています。</li>
+<li>浮動小数点の計算については証明できません。</li>
+</ul></dd></div>
+<div><dt>成熟度</dt><dd>2026年9月17日発表、12月10日に2.0.41が出ています。Apache-2.0ライセンスです。</dd></div>
+</dl>
+<p class="refs">参考: <a href="https://github.com/bendlang/bend">リポジトリ</a>、<a href="https://github.com/bendlang/bend/releases">リリース一覧</a>、<a href="https://akitaonrails.com/en/2026/09/19/new-ai-language-just-released-bend-2/">Akita on Railsの試用記</a></p>
+<h3 id="rattle" class="marked"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><use href="#m-proof"/></svg><span>rattle</span></h3>
+<p>Anthropicが公開した、Rustに似た言語です。関数に「呼ぶ側が守ること」と「結果として成り立つこと」を書き、証明が通らないとビルドが失敗します。証明はAnTTという専用の言語で書きます。</p>
+<pre tabindex="0"><code>#[total]
+pub fn max(x: u8, y: u8) -&gt; u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x &lt; y { y } else { x }
+}</code></pre>
+<p>公式ガイドの例です。<code>ensures</code> が結果の約束、<code>#[total]</code> が「必ず終わり、異常終了しない」という約束です。</p>
+<dl class="facts">
+<div><dt>特徴</dt><dd>コンパイラの後半も検証済みで、x86-64 Linuxの実行ファイルのバイト列まで保証をつなげる点が他と違います。</dd></div>
+<div><dt>限界</dt><dd>動くのはx86-64 Linuxだけです。コンパイラの前半は検証されておらず、既知の抜け穴もあると公式が書いています。</dd></div>
+<div><dt>成熟度</dt><dd>2026年12月17日公開の研究プレビューです。保守も貢献の受け付けもされておらず、公式が本番で使わないよう求めています。考え方を学ぶ対象と割り切るのがよいです。</dd></div>
+</dl>
+<p>同じ名前の別プロジェクトもありえます。ここで扱うのはAnthropicのrattleです。</p>
+<p class="refs">参考: <a href="https://github.com/anthropics/rattle">リポジトリ</a>、<a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md">公式ガイド</a>、<a href="https://thenewstack.io/anthropic-rattle-verified-language/">The New Stackの記事</a></p>
+<h3 id="poteto-lang">poteto lang</h3>
+<p>pstackの作者poteto（Lauren Tan）が開発中の、新しいプログラミング言語を指すと考えられます。正式な名前、リポジトリ、構文は、12月24日時点で見つかりませんでした。</p>
+<dl class="facts">
+<div><dt>わかっていること</dt><dd><ul>
+<li>12月9日にXで名前を募る投票があり、potetolangが42%で首位でした。決定の発表は見つかっていません。</li>
+<li>狙いは「選ぶ言語そのものが、AIエージェントを導く仕組みになる」という考え方です。</li>
+</ul></dd></div>
+<div><dt>注意</dt><dd>投票と発言は、第三者がまとめた記録で確認しました。Xの投稿そのものは読めていません。<a href="https://github.com/cargopete/tato">tato</a> という言語がありますが、これは別の人が公開前に予想で作ったもので、本人の言語ではありません。</dd></div>
+</dl>
+<p class="refs">参考: <a href="https://github.com/Kiokku/pstackbook/issues/2">発言をまとめたGitHubのissue</a></p>
+<h2 id="choosing">使い分け</h2>
+<table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th scope="col" role="columnheader">やりたいこと</th>
+<th scope="col" role="columnheader">選ぶもの</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">変換や計算の関数で、想定外の入力を見つけたい</th>
+<td role="cell" data-label="選ぶもの">fast-check</td></tr>
+<tr role="row"><th scope="row" role="rowheader">今のテストが十分かを知りたい</th>
+<td role="cell" data-label="選ぶもの">ミューテーションテスト（StrykerJS）</td></tr>
+<tr role="row"><th scope="row" role="rowheader">状態を持つロジックの仕様を、テストの強さごと固めたい</th>
+<td role="cell" data-label="選ぶもの">TanStack Oracles</td></tr>
+<tr role="row"><th scope="row" role="rowheader">二重送信や順序のバグを潰したい</th>
+<td role="cell" data-label="選ぶもの">tla-ts</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Reactのライブラリや自作ストアの挙動を調べたい</th>
+<td role="cell" data-label="選ぶもの">react-tla</td></tr>
+<tr role="row"><th scope="row" role="rowheader">小さく重要なロジックを、すべての入力で保証したい</th>
+<td role="cell" data-label="選ぶもの">Lean</td></tr>
+<tr role="row"><th scope="row" role="rowheader">AIに証明つきのコードを書かせる流れを体験したい</th>
+<td role="cell" data-label="選ぶもの">bend2（学習用にrattle）</td></tr>
+</tbody>
+</table>
+<p>TypeScriptの個人開発なら、次の順がおすすめです。</p>
+<ol type="1">
+<li>計算や変換の関数に fast-check を足す。</li>
+<li>重要なファイルだけ StrykerJS にかけ、抜けたテストを足す。</li>
+<li>状態の順序でバグが出た場所だけ、tla-ts で調べる。</li>
+</ol>
+<p>証明を書く言語は、いまは考え方を知るための学習にとどめて十分です。</p>
+
+<p class="onward">順を追って理解したいときは、<a href="curriculum.html">全7回のカリキュラム</a>があります。</p>
+</article>
+</div>
+</main>
+<footer><p>2026年12月24日時点の情報です。若いツールが多いので、使う前に公式の最新情報を確かめてください。</p></footer>
+</body>
+</html>
