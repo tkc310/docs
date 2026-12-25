@@ -62,6 +62,7 @@ h1 { margin: 0 0 1.5rem; word-break: keep-all; font-size: clamp(1.9rem, 1.2rem +
 .on { fill: var(--blue); }
 .off { fill: var(--off); }
 .bug { fill: none; stroke: var(--pink); stroke-width: 2.4; stroke-linecap: round; }
+.alt { fill: var(--pink); }
 .hit { fill: none; stroke: var(--pink); stroke-width: 1.6; }
 .fence { fill: none; stroke: var(--blue); stroke-width: 1.6; }
 .coverage { margin: 1.5rem 0 4.5rem; }
@@ -72,6 +73,7 @@ h1 { margin: 0 0 1.5rem; word-break: keep-all; font-size: clamp(1.9rem, 1.2rem +
 .panel .tools { color: var(--soft); }
 .field { display: block; width: 100%; height: auto; }
 figcaption { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 1.75rem; color: var(--soft); font-size: .875rem; line-height: 1.8; }
+.share { max-width: 44rem; }
 .key { display: inline-flex; align-items: center; gap: .4rem; color: var(--ink); }
 .key svg { width: 1.15rem; height: 1.15rem; overflow: visible; }
 figcaption > span:last-child { max-width: 52rem; }
@@ -107,6 +109,10 @@ h2.marked { font-size: 1.45rem; }
 ul, ol { padding-left: 1.4rem; }
 li::marker { color: var(--blue); }
 .refs { color: var(--soft); font-size: .9rem; }
+.source { max-width: 44rem; margin-top: 2rem; }
+.shot { padding: .9rem 1.15rem; border-left: 3px solid var(--off); background: var(--tint); font-size: .9rem; line-height: 1.8; }
+.points > li { margin-bottom: 1.1rem; }
+.points strong { display: block; }
 .onward { margin-top: 3rem; }
 
 table { width: 100%; border-collapse: collapse; font-size: .925rem; line-height: 1.7; }

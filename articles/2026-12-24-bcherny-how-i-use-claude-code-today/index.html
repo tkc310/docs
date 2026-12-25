@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>いまの Claude Code の使い方（Boris Cherny・要約と和訳全文）</title>
+<meta name="description" content="Claude Codeの作者Boris Chernyの投稿「This is how I use Claude Code today.」の要約と和訳全文です。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="いまの Claude Code の使い方（Boris Cherny・要約と和訳全文）">
+<meta property="og:description" content="Claude Codeの作者Boris Chernyの投稿「This is how I use Claude Code today.」の要約と和訳全文です。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23304fd6'%3E%3Ccircle cx='8' cy='8' r='5'/%3E%3Ccircle cx='24' cy='8' r='5'/%3E%3Ccircle cx='8' cy='24' r='5'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='5' fill='%23d02463'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top"><nav aria-label="ページ"><a href="index.html" aria-current="page">要約と和訳全文</a><a class="home" href="../../index.html">資料の一覧</a></nav></header>
+<main id="main">
+<div class="intro">
+<h1>いまの<wbr>Claude Code<wbr>の使い方</h1>
+<p>Boris Chernyの投稿の、要約と和訳全文です。</p>
+<dl class="facts source">
+<div><dt>原題</dt><dd>This is how I use Claude Code today.</dd></div>
+<div><dt>著者</dt><dd>Boris Cherny（<a href="https://x.com/bcherny">@bcherny</a>）</dd></div>
+<div><dt>公開日</dt><dd>2026年12月24日 4:36（JST）</dd></div>
+<div><dt>出典</dt><dd><a href="https://x.com/bcherny/status/2135821781680509089">https://x.com/bcherny/status/2135821781680509089</a></dd></div>
+<div><dt>投稿数</dt><dd>14件（冒頭の投稿、番号付きの 1/〜12/、締めの投稿）</dd></div>
+</dl>
+</div>
+<figure class="coverage share" aria-labelledby="share-title">
+<p class="cov-title" id="share-title">点の1つ1つが、仕事の1%。</p>
+<svg class="field" viewBox="0 0 200 50" role="img" aria-label="100個の点のうち、95個がProjects、5個がTag"><circle class="on" cx="5" cy="5" r="3.2"/><circle class="on" cx="15" cy="5" r="3.2"/><circle class="on" cx="25" cy="5" r="3.2"/><circle class="on" cx="35" cy="5" r="3.2"/><circle class="on" cx="45" cy="5" r="3.2"/><circle class="on" cx="55" cy="5" r="3.2"/><circle class="on" cx="65" cy="5" r="3.2"/><circle class="on" cx="75" cy="5" r="3.2"/><circle class="on" cx="85" cy="5" r="3.2"/><circle class="on" cx="95" cy="5" r="3.2"/><circle class="on" cx="105" cy="5" r="3.2"/><circle class="on" cx="115" cy="5" r="3.2"/><circle class="on" cx="125" cy="5" r="3.2"/><circle class="on" cx="135" cy="5" r="3.2"/><circle class="on" cx="145" cy="5" r="3.2"/><circle class="on" cx="155" cy="5" r="3.2"/><circle class="on" cx="165" cy="5" r="3.2"/><circle class="on" cx="175" cy="5" r="3.2"/><circle class="on" cx="185" cy="5" r="3.2"/><circle class="alt" cx="195" cy="5" r="3.2"/><circle class="on" cx="5" cy="15" r="3.2"/><circle class="on" cx="15" cy="15" r="3.2"/><circle class="on" cx="25" cy="15" r="3.2"/><circle class="on" cx="35" cy="15" r="3.2"/><circle class="on" cx="45" cy="15" r="3.2"/><circle class="on" cx="55" cy="15" r="3.2"/><circle class="on" cx="65" cy="15" r="3.2"/><circle class="on" cx="75" cy="15" r="3.2"/><circle class="on" cx="85" cy="15" r="3.2"/><circle class="on" cx="95" cy="15" r="3.2"/><circle class="on" cx="105" cy="15" r="3.2"/><circle class="on" cx="115" cy="15" r="3.2"/><circle class="on" cx="125" cy="15" r="3.2"/><circle class="on" cx="135" cy="15" r="3.2"/><circle class="on" cx="145" cy="15" r="3.2"/><circle class="on" cx="155" cy="15" r="3.2"/><circle class="on" cx="165" cy="15" r="3.2"/><circle class="on" cx="175" cy="15" r="3.2"/><circle class="on" cx="185" cy="15" r="3.2"/><circle class="alt" cx="195" cy="15" r="3.2"/><circle class="on" cx="5" cy="25" r="3.2"/><circle class="on" cx="15" cy="25" r="3.2"/><circle class="on" cx="25" cy="25" r="3.2"/><circle class="on" cx="35" cy="25" r="3.2"/><circle class="on" cx="45" cy="25" r="3.2"/><circle class="on" cx="55" cy="25" r="3.2"/><circle class="on" cx="65" cy="25" r="3.2"/><circle class="on" cx="75" cy="25" r="3.2"/><circle class="on" cx="85" cy="25" r="3.2"/><circle class="on" cx="95" cy="25" r="3.2"/><circle class="on" cx="105" cy="25" r="3.2"/><circle class="on" cx="115" cy="25" r="3.2"/><circle class="on" cx="125" cy="25" r="3.2"/><circle class="on" cx="135" cy="25" r="3.2"/><circle class="on" cx="145" cy="25" r="3.2"/><circle class="on" cx="155" cy="25" r="3.2"/><circle class="on" cx="165" cy="25" r="3.2"/><circle class="on" cx="175" cy="25" r="3.2"/><circle class="on" cx="185" cy="25" r="3.2"/><circle class="alt" cx="195" cy="25" r="3.2"/><circle class="on" cx="5" cy="35" r="3.2"/><circle class="on" cx="15" cy="35" r="3.2"/><circle class="on" cx="25" cy="35" r="3.2"/><circle class="on" cx="35" cy="35" r="3.2"/><circle class="on" cx="45" cy="35" r="3.2"/><circle class="on" cx="55" cy="35" r="3.2"/><circle class="on" cx="65" cy="35" r="3.2"/><circle class="on" cx="75" cy="35" r="3.2"/><circle class="on" cx="85" cy="35" r="3.2"/><circle class="on" cx="95" cy="35" r="3.2"/><circle class="on" cx="105" cy="35" r="3.2"/><circle class="on" cx="115" cy="35" r="3.2"/><circle class="on" cx="125" cy="35" r="3.2"/><circle class="on" cx="135" cy="35" r="3.2"/><circle class="on" cx="145" cy="35" r="3.2"/><circle class="on" cx="155" cy="35" r="3.2"/><circle class="on" cx="165" cy="35" r="3.2"/><circle class="on" cx="175" cy="35" r="3.2"/><circle class="on" cx="185" cy="35" r="3.2"/><circle class="alt" cx="195" cy="35" r="3.2"/><circle class="on" cx="5" cy="45" r="3.2"/><circle class="on" cx="15" cy="45" r="3.2"/><circle class="on" cx="25" cy="45" r="3.2"/><circle class="on" cx="35" cy="45" r="3.2"/><circle class="on" cx="45" cy="45" r="3.2"/><circle class="on" cx="55" cy="45" r="3.2"/><circle class="on" cx="65" cy="45" r="3.2"/><circle class="on" cx="75" cy="45" r="3.2"/><circle class="on" cx="85" cy="45" r="3.2"/><circle class="on" cx="95" cy="45" r="3.2"/><circle class="on" cx="105" cy="45" r="3.2"/><circle class="on" cx="115" cy="45" r="3.2"/><circle class="on" cx="125" cy="45" r="3.2"/><circle class="on" cx="135" cy="45" r="3.2"/><circle class="on" cx="145" cy="45" r="3.2"/><circle class="on" cx="155" cy="45" r="3.2"/><circle class="on" cx="165" cy="45" r="3.2"/><circle class="on" cx="175" cy="45" r="3.2"/><circle class="on" cx="185" cy="45" r="3.2"/><circle class="alt" cx="195" cy="45" r="3.2"/></svg>
+<figcaption><span class="key"><svg viewBox="0 0 10 10" aria-hidden="true"><circle class="on" cx="5" cy="5" r="4"/></svg>Projects 95%</span><span class="key"><svg viewBox="0 0 10 10" aria-hidden="true"><circle class="alt" cx="5" cy="5" r="4"/></svg>Tag 5%</span></figcaption>
+</figure>
+<div class="layout">
+<nav class="toc wide" aria-label="目次"><ol>
+<li><a href="#summary">要約</a></li>
+<li><a href="#translation">和訳全文</a><ol><li><a href="#intro">冒頭</a></li><li><a href="#tip-1">1/ Projects と Tag</a></li><li><a href="#tip-2">2/ クラウドで実行</a></li><li><a href="#tip-3">3/ auto mode</a></li><li><a href="#tip-4">4/ 作業を確認する手段</a></li><li><a href="#tip-5">5/ routines</a></li><li><a href="#tip-6">6/ 望むことを伝える</a></li><li><a href="#tip-7">7/ ツールと MCP</a></li><li><a href="#tip-8">8/ 原則と脅威モデル</a></li><li><a href="#tip-9">9/ レビューの自動化</a></li><li><a href="#tip-10">10/ 最適化</a></li><li><a href="#tip-11">11/ 動画とアーティファクト</a></li><li><a href="#tip-12">12/ 難しいことも頼む</a></li><li><a href="#closing">締め</a></li></ol></li>
+</ol></nav>
+<details class="toc narrow"><summary>目次</summary><ol>
+<li><a href="#summary">要約</a></li>
+<li><a href="#translation">和訳全文</a><ol><li><a href="#intro">冒頭</a></li><li><a href="#tip-1">1/ Projects と Tag</a></li><li><a href="#tip-2">2/ クラウドで実行</a></li><li><a href="#tip-3">3/ auto mode</a></li><li><a href="#tip-4">4/ 作業を確認する手段</a></li><li><a href="#tip-5">5/ routines</a></li><li><a href="#tip-6">6/ 望むことを伝える</a></li><li><a href="#tip-7">7/ ツールと MCP</a></li><li><a href="#tip-8">8/ 原則と脅威モデル</a></li><li><a href="#tip-9">9/ レビューの自動化</a></li><li><a href="#tip-10">10/ 最適化</a></li><li><a href="#tip-11">11/ 動画とアーティファクト</a></li><li><a href="#tip-12">12/ 難しいことも頼む</a></li><li><a href="#closing">締め</a></li></ol></li>
+</ol></details>
+<article>
+<h2 id="summary">要約</h2>
+<p>Claude Code の作者である Boris Cherny が、1年前とは変わった現在の使い方を、12のコツにまとめたスレッドです。作業の中心は、ローカルの CLI からクラウド上の Projects へ移りました。人は大きなタスクを渡し、助けを求められたときだけ関わります。</p>
+<ol class="points">
+<li><strong>作業場所はクラウド上の Projects が中心</strong>仕事の95%を Projects、5%を Slack の Tag で行い、CLI はあまり使わなくなりました。Projects では、大きなタスクを渡すと Claude がサブエージェントを指揮して進め、助けが必要なときに知らせてきます。約6か月前からは、作業をすべてクラウドで実行しています。ノートPCを開いたままにしたり、複数のチェックアウトを管理したりする必要はなくなりました。</li>
+<li><strong>auto mode で承認の手間を減らす</strong>コマンドを実行してよいかを別の Claude が判断する auto mode を、すべての作業で使っています。auto mode は無料で、全プランに標準で含まれます。誤ってブロックされたときは、<code>/permissions</code> で許可を伝えられます。</li>
+<li><strong>Claude が自分の作業を検証できるようにする</strong>1年前から変わらず役立つコツです。iOS シミュレーター、Chrome 拡張機能、Docker コンテナなど、エンドツーエンドでテストできる手段を Claude に渡します。手順を書いた <code>verify</code> というスキルを <code>.claude/skills/</code> に置く方法を勧めています。</li>
+<li><strong>保守作業は routines に任せ、指示は大まかにする</strong>不要なコードの削除や不安定なテストの修正などを、スケジュールで動く routines に毎週任せています。細かい手順を書くより、同僚に頼むように目的と条件を伝えるほうがよいとしています。</li>
+<li><strong>判断に必要なコンテキストを渡す</strong>GitHub、Datadog、Slack、BigQuery、Google Docs などの MCP を、毎回のセッションで使えるようにしています。プロダクト、デザイン、セキュリティの原則は、<code>docs/PRODUCT.md</code>、<code>docs/DESIGN.md</code>、<code>docs/SECURITY.md</code> に書いています。脅威モデルを書いておくと、Claude が慎重になりすぎるのを防げます。</li>
+<li><strong>レビューと最適化を Claude に任せる</strong>Anthropic では、コードレビュー、stewarding、PR の承認のほとんどを Claude が行っています。人の負担が減るだけでなく、品質も上がったそうです。Opus 4.8 以降は最適化も得意になったため、CI 時間やバンドルサイズの改善も、検証の仕組みと組み合わせて任せています。</li>
+<li><strong>理解のための資料と、より大きな依頼</strong>新しいコードベースや複雑なシステムを理解するために、説明用の動画やインタラクティブなアーティファクトを作らせています。最後に、モデルは数か月ごとに賢くなるので、昔のように小さなタスクを頼むのではなく、より大きな仕事を頼むよう勧めています。</li>
+</ol>
+<h2 id="translation">和訳全文</h2>
+<h3 id="intro">冒頭</h3>
+<p>私は2024年に Claude Code を作りました。それ以来、チームは数多くの新機能をリリースし、モデルの能力も大きく向上しました。</p>
+<p>前回 Claude Code の使い方を紹介してから、多くのことが変わりました。今の使い方は、1年前とは違います。</p>
+<p>では始めます。これが、現在の私の Claude Code の使い方です。</p>
+<p class="refs"><a href="https://x.com/bcherny/status/2135821781680509089">元の投稿</a></p>
+<h3 id="tip-1"><span class="nth">1/</span> 仕事の95%は Projects で、5%は Tag で行っています</h3>
+<p>以前は、ターミナルのタブをいくつも開き、それぞれに同じリポジトリをチェックアウトしていました。そして、Claude たちの作業が止まらないように、タブを行き来していました。しかし、同じように作業してきた人なら分かるように、このやり方はだんだん面倒になります。注意が分散し、作業そのものではなく、タブの切り替えに時間をすべて取られてしまうからです。</p>
+<p>Projects はこの問題を和らげてくれます。最近の私が最も気に入っている、コードの書き方でもあります。私は同時にいくつかの Projects を進め、それぞれに大きなタスクを渡します（スクリーンショットにある「ローカルの egress プロキシを作る」など）。すると Claude がサブエージェントを指揮して作業を進め、助けが必要なときに私へ知らせてくれます。1つのセッションより多くの作業を一度に進めてくれるので、作業が止まるたびに私が手を貸す必要はありません。</p>
+<p>Projects を使わないときは、Slack の Tag を使います。私は CLI をもうあまり使いませんが、同僚の多くは今も CLI を好んでいます。万人に合うやり方はなく、合うものは人によって違います。</p>
+<p>試すには、Claude デスクトップアプリの Code タブからプロジェクトを作成してください。</p>
+<p class="shot">［画像：Claude デスクトップアプリの画面です。左側には「CC Sandboxing」というセッションがあり、変更内容をまとめた表が表示されています。右側には「Shorten the cloud's default site list」というタスクが「Waiting on you」の状態で表示され、プロキシ側の作業と GitHub 側の作業の進み具合が示されています。］</p>
+<p class="refs"><a href="https://x.com/bcherny/status/2135821783450460597">元の投稿</a></p>
+<h3 id="tip-2"><span class="nth">2/</span> すべてをクラウドで実行しています</h3>
+<p>2年前、Claude Code の魅力はローカルで動くことでした。しかし時間が経つにつれて、困りごとがいくつも出てきました。ノートPCを開いたままにしておく必要がありました。複数のローカルチェックアウトを管理し、古い git worktree も忘れずに掃除しなければなりませんでした。並列に動く <code>tsc</code> が多すぎて、ノートPCが落ちる問題もありました。</p>
+<p>約6か月前、仕事をすべてクラウドで実行するように切り替え、それ以来、元には戻していません。少し設定すれば、こうした困りごとはなくなります。Claude は、私が付きっきりで見守らなくても、何時間、何日、何週間と動き続けられるようになりました。</p>
+<p>ローカルでしかできない作業（遅い Wi-Fi のデバッグ、ハードディスクの掃除など）では、今もローカルセッションを使います。それ以外は、すべてクラウドで行っています。</p>
+<p class="shot">［画像：実行場所を選ぶメニューです。「Runs on」の下に Cloud、Local（Open desktop app）、Other machines が並び、Cloud にチェックが付いています。］</p>
+<p class="refs"><a href="https://x.com/bcherny/status/2135821785723757018">元の投稿</a></p>
+<h3 id="tip-3"><span class="nth">3/</span> すべてで auto mode を使っています</h3>
+<p>Claude がコマンドを実行してよいか尋ねてくるたびに「はい、はい、はい」とクリックするのに疲れたなら、auto mode が答えです。auto mode では、2つ目の Claude が、ツール呼び出しを許可すべきかどうかを判断します。そのため Claude は、私が付きっきりで見守らなくても、ずっと長く動き続けられます。</p>
+<p>auto mode は無料で、すべてのプランに標準で含まれています。最近は、私なら許可するコマンドを許可し、不必要に拒否しないという点で、かなりうまく判断します。</p>
+<p>使うほど賢くもなります。ブロックすべきでないものを auto mode がブロックしたときは、<code>/permissions</code> を実行し、今回だけ許可するか、今後ずっと許可するかを伝えます。</p>
+<p><a href="https://claude.com/resources/articles/auto-mode-default-in-claude-code">https://claude.com/resources/articles/auto-mode-default-in-claude-code</a></p>
+<p class="refs"><a href="https://x.com/bcherny/status/2135821787854422273">元の投稿</a></p>
+<h3 id="tip-4"><span class="nth">4/</span> Claude に自分の作業を確認する手段を与えています</h3>
+<p>これは、1年前と同じくらい今も役立つ、唯一のコツかもしれません。</p>
+<p>Claude が自分の作業をエンドツーエンドでテストできる手段を持つことは、とても重要です。Claude デスクトップアプリに組み込まれた iOS シミュレーターでも、ウェブサイトを操作できる Claude Chrome 拡張機能でも、サービスを動かす Docker コンテナを立ち上げる方法でも構いません。</p>
+<p>Claude が自分の作業を検証できれば、結果は大きく良くなります。バグに気づき、エッジケースを試し、見た目の不整合を直せるからです。</p>
+<p>最も良い方法は、手順を書いた「verify」という名前のスキルを作り、該当する <code>.claude/skills/</code> フォルダに置くことです。コードベースにはこうしたスキルをいくつでも置けますし、入れ子にもできます。Claude は適切なスキルを自分で選んで使います。</p>
+<p class="shot">［画像：ターミナルに <code>.claude/skills/verify/SKILL.md</code> が表示されています。<code>name: verify</code> と、ビルドした CLI を実行して壊そうとすることで Claude Code CLI への変更を確認する、という説明が書かれています。本文に並ぶ手順は、<code>apps/cli</code> からすべてを実行すること、<code>bun run build</code> でビルドすること、workflow でエッジケースを探すこと、実行した内容と結果を報告することです。］</p>
+<p class="refs"><a href="https://x.com/bcherny/status/2135821789733499201">元の投稿</a></p>
+<h3 id="tip-5"><span class="nth">5/</span> routines を頻繁に使っています</h3>
+<p>routines は、こちらが確認しなくても、Claude がスケジュールに沿って作業する仕組みです。私は毎週、次のような保守に近い作業を幅広く routines に任せています。</p>
+<ul>
+<li>不要になったコードを削除する</li>
+<li>アプリをファジングして、クラッシュを見つける</li>
+<li>リリース済みの実験を、コード本体に組み込む（インライン化）</li>
+<li>不安定なテストを直す</li>
+<li>CI を速くする</li>
+<li>バンドルサイズを減らす</li>
+<li>ドキュメントを最新に保つ</li>
+</ul>
+<p>routine を始めるには、Claude か Tag に頼むだけです。Claude は意図をくみ取ってくれるので、長い時間をかけて完璧なプロンプトを作る必要はありません。</p>
+<p class="refs"><a href="https://x.com/bcherny/status/2135821792099041602">元の投稿</a></p>
+<h3 id="tip-6"><span class="nth">6/</span> 望むことは伝えますが、手順までは細かく指定しません</h3>
+<p>以前のモデルでは、何をしてほしいかを一歩ずつ正確に伝え、進捗を注意深く見守る必要がありました。そうしないと、望んだとおりには動きませんでした。</p>
+<p>今は、同僚に頼むときのように、大まかなプロンプトを渡すだけで十分です。たとえば、不安定なテストを直してほしいとします。</p>
+<dl class="facts">
+<div><dt>悪いプロンプト</dt><dd>「<code>tests/unit/</code> のすべてのユニットテストを監査し、それぞれを5回実行して不安定なテストを見つけてください。結果は <code>results.txt</code> に記録してください。そのあと、新しいエージェントを起動して、それぞれの結果を確認させてください。それから一覧を渡してください。私が確認して、どのテストを直すか伝えます。」</dd></div>
+<div><dt>良いプロンプト</dt><dd>「不安定なテストすべての根本原因を直してください。不安定なテストを見つけるには CI のデータを使ってください。漏れなくやってください。毎週実行してください。」</dd></div>
+</dl>
+<p class="refs"><a href="https://x.com/bcherny/status/2135821793848156191">元の投稿</a></p>
+<h3 id="tip-7"><span class="nth">7/</span> 自分のツールと MCP を Claude に渡しています</h3>
+<p>Claude が判断を誤ったり、全体像を見ていなかったりするときは、多くの場合、コンテキストが足りていません。そのたびに私は、どんなコンテキストがあれば Claude はもっとうまくやれたのかを考えます。</p>
+<p>そうするうちに、Claude Code が毎回のセッションで使える MCP がいくつかそろいました。GitHub、Datadog、Slack、BigQuery、Google Docs などです。どれも私が職場で使っているツールです。これらを渡すことで、Claude は私と同じコンテキストを見られます。</p>
+<p>MCP の設定はこちらです：<a href="https://claude.ai/code#settings/plugins/yours">https://claude.ai/code#settings/plugins/yours</a></p>
+<p class="refs"><a href="https://x.com/bcherny/status/2135821795576156378">元の投稿</a></p>
+<h3 id="tip-8"><span class="nth">8/</span> プロダクトの原則、デザインの原則、脅威モデルをコードに書いています</h3>
+<p>最近ますます重要だと感じているコンテキストの一つが、それぞれのプロダクトを作るときに使う原則です。私は、これらをリポジトリに置くことを試し始めました。</p>
+<ul>
+<li><code>docs/PRODUCT.md</code></li>
+<li><code>docs/DESIGN.md</code></li>
+<li><code>docs/SECURITY.md</code></li>
+</ul>
+<p>これらのファイルは、チームメンバーと Claude が同じ原則を共有するのに役立ちます。モデルは、プロダクトがどう動くべきかを自分で想定するのではなく、私たちのやり方に沿って作業するようになります。</p>
+<p>脅威モデルは特に役立ちます。脅威モデルがないと、Claude は最悪の事態を想定して、慎重になりすぎることがあるからです。セキュリティの観点で何を重視するかをはっきり書いておくと、Claude の判断はずっと良くなる傾向があります。</p>
+<p class="refs"><a href="https://x.com/bcherny/status/2135821797371326959">元の投稿</a></p>
+<h3 id="tip-9"><span class="nth">9/</span> コードレビュー、stewarding、承認を自動化しています</h3>
+<p>Anthropic では、コードレビュー、stewarding（テストやビルドを直し、レビューコメントを解消して PR をマージできる状態にすること）、PR の承認のほとんどを Claude が行っています。これは人のレビュー負担を減らすだけではありません。少し意外なことに、信頼性と品質も高めます。Claude のレビューは、人が行うレビューより徹底しているからです。</p>
+<p>レビューの effort レベルは自分で決められます。セッション内で「<code>/code-review medium</code>」（または任意の effort）と入力して、レビューを実行することもできます。安く速く済ませたいレビューには、low effort を使います。私はすべてのレビューを CI で実行していますが、Code セッションの中で行うほうを好む人もいます。</p>
+<p>私たちのやり方についてはこちら：<a href="https://claude.dev/blog/solving-code-review-at-anthropic/">https://claude.dev/blog/solving-code-review-at-anthropic/</a></p>
+<p>Code Review についてはこちら：<a href="https://claude.com/product/code-review">https://claude.com/product/code-review</a></p>
+<p class="refs"><a href="https://x.com/bcherny/status/2135821799330050445">元の投稿</a></p>
+<h3 id="tip-10"><span class="nth">10/</span> あらゆるものの最適化に Claude を使っています</h3>
+<p>Opus 4.8 以降、Claude は最適化が非常に得意だと感じています。CI 時間の短縮から、バンドルサイズの削減、プロダクトの性能改善まで、あちこちで使っています。特に大切なのは、4番のコツと組み合わせることです。そうすれば Claude は、自分の作業をプロファイリングし、エンドツーエンドでテストできます。</p>
+<p>例：</p>
+<ul>
+<li>「CI 時間の90パーセンタイルが5分未満になるように最適化し、その後も毎週調整を続けてください」</li>
+<li>「青いボタンをクリックしたら、ページが500ミリ秒未満で読み込まれるようにしてください。目標に達するまで、改善とテストを繰り返してください」</li>
+</ul>
+<p class="refs"><a href="https://x.com/bcherny/status/2135821801209184764">元の投稿</a></p>
+<h3 id="tip-11"><span class="nth">11/</span> 説明用の動画やアーティファクトを Claude に頼むのが好きです</h3>
+<p>新しいコードベースで作業するときや、Claude に複雑なシステムを作らせるときは、インタラクティブなアーティファクトや動画でコードの全体像をつかむのが好きです。Claude はこれらを作るのがとても得意です。ホワイトボードを囲んで、ペアで作業しているような感覚になります。追加の質問をすれば、トレードオフ、重要な判断、中核となるシステムなどを説明してくれます。</p>
+<p>こうしたアーティファクトをコードレビューに含めたり、技術設計を議論するために同僚と共有したりすることもよくあります。</p>
+<p>私のオープンソースリポジトリの一つからの例です：<a href="https://claude.ai/code/cshk_01VZTty5FLrbx8apND1fHQ1ZV71VoPrsZAZu2qhLPSMsGz">https://claude.ai/code/cshk_01VZTty5FLrbx8apND1fHQ1ZV71VoPrsZAZu2qhLPSMsGz</a></p>
+<p class="shot">［動画：約17秒のアニメーションです。<code>json-schema-to-typescript</code> というタイトルから始まります。JSON Schema が prenormalizer、dereferencer、linker、validator、normalizer、parser、optimizer、generator、formatter の各段階を通って TypeScript の型定義に変換される様子を、段階ごとに図やコードで説明しています。］</p>
+<p class="refs"><a href="https://x.com/bcherny/status/2135821803000156538">元の投稿</a></p>
+<h3 id="tip-12"><span class="nth">12/</span> 難しすぎると思うことでも Claude に頼みます</h3>
+<p>さて、最後のコツです。多くの人が最も間違えやすいのは、この点だと思います。私たちの多くは、使い始めたころと同じやり方で LLM を使っています。しかし Claude は、数か月ごとに新しいモデルが出るたびに賢くなっています。Opus 5.6 に頼める仕事は、Opus 4 がこなせた小さなタスクとはまったく違います。</p>
+<p>次に Claude へプロンプトを書くときは、やってほしいことを、さらに大きくした形で頼んでみてください。1つのテストを直す代わりに、すべてのテストを直し、その状態を保つように頼みます。1つのバグを直す代わりに、フィードバックのキューを監視し、それぞれのバグを直して検証するように頼みます。システムの小さな一部を作る代わりに、全体を設計して作るように頼みます。そのとき、アーキテクチャの重要な判断ではあなたに相談し、あなたが方向を示せるようにしてもらいます。</p>
+<p>もし Claude がまだできなくても、1〜2か月後にもう一度試してみてください。うれしい驚きがあるかもしれません。</p>
+<p class="refs"><a href="https://x.com/bcherny/status/2135821804933611812">元の投稿</a></p>
+<h3 id="closing">締め</h3>
+<p>役に立てば幸いです。みなさんの Claude Code の使い方のコツは何ですか？</p>
+<p class="refs"><a href="https://x.com/bcherny/status/2135821806426837235">元の投稿</a></p>
+</article>
+</div>
+</main>
+<footer><p>元のファイル: <a href="https://github.com/tkc310/docs/blob/main/articles/2026-12-24-bcherny-how-i-use-claude-code-today.md">Markdown版</a></p></footer>
+</body>
+</html>
