@@ -62,33 +62,33 @@
 <p>前回 Claude Code の使い方を紹介してから、多くのことが変わりました。今の使い方は、1年前とは違います。</p>
 <p>では始めます。これが、現在の私の Claude Code の使い方です。</p>
 <p class="refs"><a href="https://x.com/bcherny/status/2135821781680509089">元の投稿</a></p>
-<h3 id="tip-1"><span class="nth">1/</span>仕事の95%は Projects で、5%は Tag で行っています</h3>
+<h3 id="tip-1"><span class="nth">1/</span> 仕事の95%は Projects で、5%は Tag で行っています</h3>
 <p>以前は、ターミナルのタブをいくつも開き、それぞれに同じリポジトリをチェックアウトしていました。そして、Claude たちの作業が止まらないように、タブを行き来していました。しかし、同じように作業してきた人なら分かるように、このやり方はだんだん面倒になります。注意が分散し、作業そのものではなく、タブの切り替えに時間をすべて取られてしまうからです。</p>
 <p>Projects はこの問題を和らげてくれます。最近の私が最も気に入っている、コードの書き方でもあります。私は同時にいくつかの Projects を進め、それぞれに大きなタスクを渡します（スクリーンショットにある「ローカルの egress プロキシを作る」など）。すると Claude がサブエージェントを指揮して作業を進め、助けが必要なときに私へ知らせてくれます。1つのセッションより多くの作業を一度に進めてくれるので、作業が止まるたびに私が手を貸す必要はありません。</p>
 <p>Projects を使わないときは、Slack の Tag を使います。私は CLI をもうあまり使いませんが、同僚の多くは今も CLI を好んでいます。万人に合うやり方はなく、合うものは人によって違います。</p>
 <p>試すには、Claude デスクトップアプリの Code タブからプロジェクトを作成してください。</p>
 <p class="shot">［画像：Claude デスクトップアプリの画面です。左側には「CC Sandboxing」というセッションがあり、変更内容をまとめた表が表示されています。右側には「Shorten the cloud's default site list」というタスクが「Waiting on you」の状態で表示され、プロキシ側の作業と GitHub 側の作業の進み具合が示されています。］</p>
 <p class="refs"><a href="https://x.com/bcherny/status/2135821783450460597">元の投稿</a></p>
-<h3 id="tip-2"><span class="nth">2/</span>すべてをクラウドで実行しています</h3>
+<h3 id="tip-2"><span class="nth">2/</span> すべてをクラウドで実行しています</h3>
 <p>2年前、Claude Code の魅力はローカルで動くことでした。しかし時間が経つにつれて、困りごとがいくつも出てきました。ノートPCを開いたままにしておく必要がありました。複数のローカルチェックアウトを管理し、古い git worktree も忘れずに掃除しなければなりませんでした。並列に動く <code>tsc</code> が多すぎて、ノートPCが落ちる問題もありました。</p>
 <p>約6か月前、仕事をすべてクラウドで実行するように切り替え、それ以来、元には戻していません。少し設定すれば、こうした困りごとはなくなります。Claude は、私が付きっきりで見守らなくても、何時間、何日、何週間と動き続けられるようになりました。</p>
 <p>ローカルでしかできない作業（遅い Wi-Fi のデバッグ、ハードディスクの掃除など）では、今もローカルセッションを使います。それ以外は、すべてクラウドで行っています。</p>
 <p class="shot">［画像：実行場所を選ぶメニューです。「Runs on」の下に Cloud、Local（Open desktop app）、Other machines が並び、Cloud にチェックが付いています。］</p>
 <p class="refs"><a href="https://x.com/bcherny/status/2135821785723757018">元の投稿</a></p>
-<h3 id="tip-3"><span class="nth">3/</span>すべてで auto mode を使っています</h3>
+<h3 id="tip-3"><span class="nth">3/</span> すべてで auto mode を使っています</h3>
 <p>Claude がコマンドを実行してよいか尋ねてくるたびに「はい、はい、はい」とクリックするのに疲れたなら、auto mode が答えです。auto mode では、2つ目の Claude が、ツール呼び出しを許可すべきかどうかを判断します。そのため Claude は、私が付きっきりで見守らなくても、ずっと長く動き続けられます。</p>
 <p>auto mode は無料で、すべてのプランに標準で含まれています。最近は、私なら許可するコマンドを許可し、不必要に拒否しないという点で、かなりうまく判断します。</p>
 <p>使うほど賢くもなります。ブロックすべきでないものを auto mode がブロックしたときは、<code>/permissions</code> を実行し、今回だけ許可するか、今後ずっと許可するかを伝えます。</p>
 <p><a href="https://claude.com/resources/articles/auto-mode-default-in-claude-code">https://claude.com/resources/articles/auto-mode-default-in-claude-code</a></p>
 <p class="refs"><a href="https://x.com/bcherny/status/2135821787854422273">元の投稿</a></p>
-<h3 id="tip-4"><span class="nth">4/</span>Claude に自分の作業を確認する手段を与えています</h3>
+<h3 id="tip-4"><span class="nth">4/</span> Claude に自分の作業を確認する手段を与えています</h3>
 <p>これは、1年前と同じくらい今も役立つ、唯一のコツかもしれません。</p>
 <p>Claude が自分の作業をエンドツーエンドでテストできる手段を持つことは、とても重要です。Claude デスクトップアプリに組み込まれた iOS シミュレーターでも、ウェブサイトを操作できる Claude Chrome 拡張機能でも、サービスを動かす Docker コンテナを立ち上げる方法でも構いません。</p>
 <p>Claude が自分の作業を検証できれば、結果は大きく良くなります。バグに気づき、エッジケースを試し、見た目の不整合を直せるからです。</p>
 <p>最も良い方法は、手順を書いた「verify」という名前のスキルを作り、該当する <code>.claude/skills/</code> フォルダに置くことです。コードベースにはこうしたスキルをいくつでも置けますし、入れ子にもできます。Claude は適切なスキルを自分で選んで使います。</p>
 <p class="shot">［画像：ターミナルに <code>.claude/skills/verify/SKILL.md</code> が表示されています。<code>name: verify</code> と、ビルドした CLI を実行して壊そうとすることで Claude Code CLI への変更を確認する、という説明が書かれています。本文に並ぶ手順は、<code>apps/cli</code> からすべてを実行すること、<code>bun run build</code> でビルドすること、workflow でエッジケースを探すこと、実行した内容と結果を報告することです。］</p>
 <p class="refs"><a href="https://x.com/bcherny/status/2135821789733499201">元の投稿</a></p>
-<h3 id="tip-5"><span class="nth">5/</span>routines を頻繁に使っています</h3>
+<h3 id="tip-5"><span class="nth">5/</span> routines を頻繁に使っています</h3>
 <p>routines は、こちらが確認しなくても、Claude がスケジュールに沿って作業する仕組みです。私は毎週、次のような保守に近い作業を幅広く routines に任せています。</p>
 <ul>
 <li>不要になったコードを削除する</li>
@@ -101,7 +101,7 @@
 </ul>
 <p>routine を始めるには、Claude か Tag に頼むだけです。Claude は意図をくみ取ってくれるので、長い時間をかけて完璧なプロンプトを作る必要はありません。</p>
 <p class="refs"><a href="https://x.com/bcherny/status/2135821792099041602">元の投稿</a></p>
-<h3 id="tip-6"><span class="nth">6/</span>望むことは伝えますが、手順までは細かく指定しません</h3>
+<h3 id="tip-6"><span class="nth">6/</span> 望むことは伝えますが、手順までは細かく指定しません</h3>
 <p>以前のモデルでは、何をしてほしいかを一歩ずつ正確に伝え、進捗を注意深く見守る必要がありました。そうしないと、望んだとおりには動きませんでした。</p>
 <p>今は、同僚に頼むときのように、大まかなプロンプトを渡すだけで十分です。たとえば、不安定なテストを直してほしいとします。</p>
 <dl class="facts">
@@ -109,12 +109,12 @@
 <div><dt>良いプロンプト</dt><dd>「不安定なテストすべての根本原因を直してください。不安定なテストを見つけるには CI のデータを使ってください。漏れなくやってください。毎週実行してください。」</dd></div>
 </dl>
 <p class="refs"><a href="https://x.com/bcherny/status/2135821793848156191">元の投稿</a></p>
-<h3 id="tip-7"><span class="nth">7/</span>自分のツールと MCP を Claude に渡しています</h3>
+<h3 id="tip-7"><span class="nth">7/</span> 自分のツールと MCP を Claude に渡しています</h3>
 <p>Claude が判断を誤ったり、全体像を見ていなかったりするときは、多くの場合、コンテキストが足りていません。そのたびに私は、どんなコンテキストがあれば Claude はもっとうまくやれたのかを考えます。</p>
 <p>そうするうちに、Claude Code が毎回のセッションで使える MCP がいくつかそろいました。GitHub、Datadog、Slack、BigQuery、Google Docs などです。どれも私が職場で使っているツールです。これらを渡すことで、Claude は私と同じコンテキストを見られます。</p>
 <p>MCP の設定はこちらです：<a href="https://claude.ai/code#settings/plugins/yours">https://claude.ai/code#settings/plugins/yours</a></p>
 <p class="refs"><a href="https://x.com/bcherny/status/2135821795576156378">元の投稿</a></p>
-<h3 id="tip-8"><span class="nth">8/</span>プロダクトの原則、デザインの原則、脅威モデルをコードに書いています</h3>
+<h3 id="tip-8"><span class="nth">8/</span> プロダクトの原則、デザインの原則、脅威モデルをコードに書いています</h3>
 <p>最近ますます重要だと感じているコンテキストの一つが、それぞれのプロダクトを作るときに使う原則です。私は、これらをリポジトリに置くことを試し始めました。</p>
 <ul>
 <li><code>docs/PRODUCT.md</code></li>
@@ -124,13 +124,13 @@
 <p>これらのファイルは、チームメンバーと Claude が同じ原則を共有するのに役立ちます。モデルは、プロダクトがどう動くべきかを自分で想定するのではなく、私たちのやり方に沿って作業するようになります。</p>
 <p>脅威モデルは特に役立ちます。脅威モデルがないと、Claude は最悪の事態を想定して、慎重になりすぎることがあるからです。セキュリティの観点で何を重視するかをはっきり書いておくと、Claude の判断はずっと良くなる傾向があります。</p>
 <p class="refs"><a href="https://x.com/bcherny/status/2135821797371326959">元の投稿</a></p>
-<h3 id="tip-9"><span class="nth">9/</span>コードレビュー、stewarding、承認を自動化しています</h3>
+<h3 id="tip-9"><span class="nth">9/</span> コードレビュー、stewarding、承認を自動化しています</h3>
 <p>Anthropic では、コードレビュー、stewarding（テストやビルドを直し、レビューコメントを解消して PR をマージできる状態にすること）、PR の承認のほとんどを Claude が行っています。これは人のレビュー負担を減らすだけではありません。少し意外なことに、信頼性と品質も高めます。Claude のレビューは、人が行うレビューより徹底しているからです。</p>
 <p>レビューの effort レベルは自分で決められます。セッション内で「<code>/code-review medium</code>」（または任意の effort）と入力して、レビューを実行することもできます。安く速く済ませたいレビューには、low effort を使います。私はすべてのレビューを CI で実行していますが、Code セッションの中で行うほうを好む人もいます。</p>
 <p>私たちのやり方についてはこちら：<a href="https://claude.dev/blog/solving-code-review-at-anthropic/">https://claude.dev/blog/solving-code-review-at-anthropic/</a></p>
 <p>Code Review についてはこちら：<a href="https://claude.com/product/code-review">https://claude.com/product/code-review</a></p>
 <p class="refs"><a href="https://x.com/bcherny/status/2135821799330050445">元の投稿</a></p>
-<h3 id="tip-10"><span class="nth">10/</span>あらゆるものの最適化に Claude を使っています</h3>
+<h3 id="tip-10"><span class="nth">10/</span> あらゆるものの最適化に Claude を使っています</h3>
 <p>Opus 4.8 以降、Claude は最適化が非常に得意だと感じています。CI 時間の短縮から、バンドルサイズの削減、プロダクトの性能改善まで、あちこちで使っています。特に大切なのは、4番のコツと組み合わせることです。そうすれば Claude は、自分の作業をプロファイリングし、エンドツーエンドでテストできます。</p>
 <p>例：</p>
 <ul>
@@ -138,13 +138,13 @@
 <li>「青いボタンをクリックしたら、ページが500ミリ秒未満で読み込まれるようにしてください。目標に達するまで、改善とテストを繰り返してください」</li>
 </ul>
 <p class="refs"><a href="https://x.com/bcherny/status/2135821801209184764">元の投稿</a></p>
-<h3 id="tip-11"><span class="nth">11/</span>説明用の動画やアーティファクトを Claude に頼むのが好きです</h3>
+<h3 id="tip-11"><span class="nth">11/</span> 説明用の動画やアーティファクトを Claude に頼むのが好きです</h3>
 <p>新しいコードベースで作業するときや、Claude に複雑なシステムを作らせるときは、インタラクティブなアーティファクトや動画でコードの全体像をつかむのが好きです。Claude はこれらを作るのがとても得意です。ホワイトボードを囲んで、ペアで作業しているような感覚になります。追加の質問をすれば、トレードオフ、重要な判断、中核となるシステムなどを説明してくれます。</p>
 <p>こうしたアーティファクトをコードレビューに含めたり、技術設計を議論するために同僚と共有したりすることもよくあります。</p>
 <p>私のオープンソースリポジトリの一つからの例です：<a href="https://claude.ai/code/cshk_01VZTty5FLrbx8apND1fHQ1ZV71VoPrsZAZu2qhLPSMsGz">https://claude.ai/code/cshk_01VZTty5FLrbx8apND1fHQ1ZV71VoPrsZAZu2qhLPSMsGz</a></p>
 <p class="shot">［動画：約17秒のアニメーションです。<code>json-schema-to-typescript</code> というタイトルから始まります。JSON Schema が prenormalizer、dereferencer、linker、validator、normalizer、parser、optimizer、generator、formatter の各段階を通って TypeScript の型定義に変換される様子を、段階ごとに図やコードで説明しています。］</p>
 <p class="refs"><a href="https://x.com/bcherny/status/2135821803000156538">元の投稿</a></p>
-<h3 id="tip-12"><span class="nth">12/</span>難しすぎると思うことでも Claude に頼みます</h3>
+<h3 id="tip-12"><span class="nth">12/</span> 難しすぎると思うことでも Claude に頼みます</h3>
 <p>さて、最後のコツです。多くの人が最も間違えやすいのは、この点だと思います。私たちの多くは、使い始めたころと同じやり方で LLM を使っています。しかし Claude は、数か月ごとに新しいモデルが出るたびに賢くなっています。Opus 5.6 に頼める仕事は、Opus 4 がこなせた小さなタスクとはまったく違います。</p>
 <p>次に Claude へプロンプトを書くときは、やってほしいことを、さらに大きくした形で頼んでみてください。1つのテストを直す代わりに、すべてのテストを直し、その状態を保つように頼みます。1つのバグを直す代わりに、フィードバックのキューを監視し、それぞれのバグを直して検証するように頼みます。システムの小さな一部を作る代わりに、全体を設計して作るように頼みます。そのとき、アーキテクチャの重要な判断ではあなたに相談し、あなたが方向を示せるようにしてもらいます。</p>
 <p>もし Claude がまだできなくても、1〜2か月後にもう一度試してみてください。うれしい驚きがあるかもしれません。</p>
