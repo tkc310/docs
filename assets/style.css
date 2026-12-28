@@ -64,7 +64,7 @@ h1 { margin: 0 0 1.5rem; word-break: keep-all; font-size: clamp(1.9rem, 1.2rem +
 .bug { fill: none; stroke: var(--pink); stroke-width: 2.4; stroke-linecap: round; }
 .alt { fill: var(--pink); }
 .hit { fill: none; stroke: var(--pink); stroke-width: 1.6; }
-.fence { fill: none; stroke: var(--blue); stroke-width: 1.6; }
+.fence, .walk { fill: none; stroke: var(--blue); stroke-width: 1.6; }
 .coverage { margin: 1.5rem 0 4.5rem; }
 .cov-title { margin-bottom: 1.25rem; font-size: 1.2rem; }
 .fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
